@@ -24,16 +24,25 @@ app.use((req, res, next) => {
   next();
 });
 
-// ─── Static Files (serve Stitch frontend) ──────────────────────────────────────
-app.use('/frontend', express.static(path.join(__dirname, '..', 'stitch_college_attendance_calculator')));
+// ─── Static Files ──────────────────────────────────────────────────────────────
+// Serve the unified SPA from public/
+app.use(express.static(path.join(__dirname, '..', 'public')));
+// Keep Stitch originals accessible for reference
+app.use('/stitch', express.static(path.join(__dirname, '..', 'stitch_college_attendance_calculator')));
 
 // ─── API Routes ────────────────────────────────────────────────────────────────
 app.use('/health', healthRouter);
 app.use('/calculate', calculateRouter);
 
-// ─── 404 Handler ───────────────────────────────────────────────────────────────
-app.use((req, res) => {
-  res.status(404).json({ status: 'error', message: 'Route not found.' });
+// ─── SPA Fallback ──────────────────────────────────────────────────────────────
+// For any non-API route, serve the SPA index.html
+app.use((req, res, next) => {
+  // If it's an API-like route or a file request, 404
+  if (req.path.startsWith('/api') || req.path.includes('.')) {
+    return res.status(404).json({ status: 'error', message: 'Route not found.' });
+  }
+  // Otherwise serve the SPA
+  res.sendFile(path.join(__dirname, '..', 'public', 'index.html'));
 });
 
 // ─── Error Handler ─────────────────────────────────────────────────────────────

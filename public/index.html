@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>AttendancePro | College Attendance Calculator</title>
+  <meta name="description" content="Know exactly how many lectures you can skip or need to attend to stay on track. Precise, academic-focused analytics for the modern student." />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary-fixed": "#b1f0ce",
+            "on-tertiary-container": "#ffcec4",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb4a5",
+            "on-surface-variant": "#40484f",
+            "primary-fixed-dim": "#8ecdff",
+            "on-error": "#ffffff",
+            "background": "#f8f9fe",
+            "surface-variant": "#e0e2e7",
+            "secondary": "#2c694e",
+            "inverse-surface": "#2d3134",
+            "surface": "#f8f9fe",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed-dim": "#95d4b3",
+            "on-secondary-fixed-variant": "#0e5138",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#316e52",
+            "primary-container": "#006494",
+            "on-primary-container": "#b6ddff",
+            "inverse-primary": "#8ecdff",
+            "outline-variant": "#c0c7d0",
+            "tertiary-fixed": "#ffdad3",
+            "on-background": "#191c1f",
+            "on-surface": "#191c1f",
+            "on-secondary-fixed": "#002114",
+            "error-container": "#ffdad6",
+            "surface-container": "#eceef2",
+            "on-tertiary-fixed-variant": "#8e1300",
+            "on-tertiary-fixed": "#3e0400",
+            "tertiary-container": "#b5270e",
+            "secondary-container": "#aeeecb",
+            "on-secondary": "#ffffff",
+            "primary": "#004b71",
+            "surface-container-high": "#e6e8ed",
+            "on-primary-fixed": "#001e30",
+            "surface-dim": "#d8dade",
+            "surface-container-low": "#f2f4f8",
+            "surface-tint": "#006494",
+            "surface-bright": "#f8f9fe",
+            "on-primary-fixed-variant": "#004b71",
+            "tertiary": "#8f1300",
+            "surface-container-highest": "#e0e2e7",
+            "error": "#ba1a1a",
+            "primary-fixed": "#cbe6ff",
+            "outline": "#707880",
+            "inverse-on-surface": "#eff1f5"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "1.5rem",
+            full: "9999px"
+          },
+          fontFamily: {
+            headline: ["Manrope"],
+            body: ["Inter"],
+            label: ["Inter"]
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+
+<body class="bg-surface font-body text-on-surface-variant min-h-screen flex flex-col">
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- ▌ TOP NAVIGATION BAR                       -->
+  <!-- ═══════════════════════════════════════════ -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-outline-variant/10">
+    <nav class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+      <a href="#" id="nav-logo" class="text-2xl font-extrabold tracking-tighter text-sky-900 font-headline hover:opacity-80 transition-opacity">
+        AttendancePro
+      </a>
+      <div class="flex items-center gap-6">
+        <a class="hidden md:inline text-slate-500 font-medium font-headline font-semibold tracking-tight hover:text-sky-700 transition-colors" href="#">Help</a>
+        <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold font-headline text-sm">
+          AP
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- ▌ MAIN CONTENT                              -->
+  <!-- ═══════════════════════════════════════════ -->
+  <main class="flex-grow pt-[72px]">
+
+    <!-- ─────────────────────────────────────────── -->
+    <!-- SCREEN 0: LANDING PAGE                      -->
+    <!-- ─────────────────────────────────────────── -->
+    <section id="screen-landing" class="screen active">
+      <div class="max-w-7xl mx-auto px-6 py-12 md:py-32 flex items-center justify-center min-h-[70vh]">
+        <div class="max-w-3xl text-center space-y-8 flex flex-col items-center animate-fadeIn">
+          <div class="inline-block px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold tracking-widest uppercase">
+            Academic Planner 2025
+          </div>
+          <h1 class="text-5xl md:text-7xl font-extrabold text-on-surface font-headline leading-[1.1] tracking-tight">
+            Attendance <br />
+            <span class="text-primary">Calculator</span>
+          </h1>
+          <p class="text-xl md:text-2xl text-on-surface-variant leading-relaxed max-w-2xl">
+            Know exactly how many lectures you can skip or need to attend to stay on track. Precise, academic-focused analytics for the modern student.
+          </p>
+          <div class="pt-4 flex flex-col sm:flex-row gap-4">
+            <button id="btn-start" class="primary-gradient text-on-primary px-10 py-5 rounded-xl font-bold text-lg flex items-center justify-center gap-2 shadow-xl shadow-primary/10 hover:scale-[0.98] active:scale-95 transition-all">
+              Start Calculation
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bento Features -->
+      <div class="bg-surface-container-low py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+          <div class="mb-16">
+            <h2 class="text-3xl font-extrabold font-headline text-on-surface mb-4">Precision Planning</h2>
+            <p class="text-on-surface-variant max-w-xl text-lg">Every lecture counts. Our calculator provides detailed insights tailored to your specific university requirements.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 bg-surface-container-lowest p-10 rounded-xl flex flex-col justify-between min-h-[300px]">
+              <div>
+                <span class="material-symbols-outlined text-primary text-4xl mb-6">calculate</span>
+                <h3 class="text-2xl font-bold font-headline text-on-surface mb-4">The Golden Buffer</h3>
+                <p class="text-lg leading-relaxed">Calculate the exact number of classes you can afford to miss without falling below your target threshold. Perfect for exam seasons or personal breaks.</p>
+              </div>
+              <div class="mt-8 flex gap-4 overflow-hidden">
+                <div class="px-6 py-3 bg-primary-fixed rounded-full text-on-primary-fixed text-sm font-bold">Smart Thresholds</div>
+                <div class="px-6 py-3 bg-secondary-fixed rounded-full text-on-secondary-fixed text-sm font-bold">Predictive Math</div>
+              </div>
+            </div>
+            <div class="bg-primary-container p-10 rounded-xl text-on-primary-container flex flex-col justify-between">
+              <span class="material-symbols-outlined text-5xl opacity-50">event_available</span>
+              <div>
+                <h3 class="text-2xl font-bold font-headline mb-4 text-white">Catch-Up Mode</h3>
+                <p class="text-on-primary-container/80">Fallen behind? We'll tell you exactly how many consecutive classes you need to attend to get back in the green.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────── -->
+    <!-- SCREEN 1: ACADEMIC PROFILE (Step 1)         -->
+    <!-- ─────────────────────────────────────────── -->
+    <section id="screen-step1" class="screen hidden">
+      <div class="max-w-3xl mx-auto px-6 py-8">
+        <!-- Wizard Progress -->
+        <div class="mb-12 animate-fadeIn">
+          <div class="flex items-end justify-between mb-4">
+            <div>
+              <span class="font-label text-xs uppercase tracking-widest text-on-surface-variant font-medium mb-1 block">Step 1 of 3</span>
+              <h1 class="font-headline text-3xl font-bold text-on-surface tracking-tight">Academic Profile</h1>
+            </div>
+            <div class="text-right">
+              <span class="font-headline text-2xl font-extrabold text-primary">33%</span>
+            </div>
+          </div>
+          <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+            <div class="h-full progress-bar-gradient w-1/3 rounded-full transition-all duration-500"></div>
+          </div>
+        </div>
+
+        <div class="space-y-8 animate-slideUp">
+          <!-- College Selection -->
+          <div class="bg-surface-container-lowest rounded-xl p-8 card-shadow">
+            <div class="flex items-start gap-4 mb-6">
+              <div class="bg-primary-fixed w-12 h-12 rounded-lg flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined">school</span>
+              </div>
+              <div>
+                <h2 class="font-headline text-xl font-bold">College Selection</h2>
+                <p class="text-on-surface-variant text-sm">Select your current educational institution.</p>
+              </div>
+            </div>
+            <div class="relative group">
+              <select id="collegeType" class="w-full appearance-none bg-surface-container-low border-none rounded-lg py-4 px-5 text-on-surface focus:ring-2 focus:ring-primary/20 focus:bg-primary-fixed transition-all cursor-pointer">
+                <option value="dy_patil">Dr. D.Y. Patil Institute of Technology</option>
+                <option value="other">Other College</option>
+              </select>
+              <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">
+                <span class="material-symbols-outlined">expand_more</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lectures Per Day -->
+          <div class="bg-surface-container-lowest rounded-xl p-8 card-shadow">
+            <div class="flex items-start gap-4 mb-6">
+              <div class="bg-primary-fixed w-12 h-12 rounded-lg flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined">menu_book</span>
+              </div>
+              <div>
+                <h2 class="font-headline text-xl font-bold">Lectures Per Day</h2>
+                <p class="text-on-surface-variant text-sm">How many lectures are scheduled per working day?</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <button class="stepper-btn" data-target="lecturesPerDay" data-action="decrement">
+                <span class="material-symbols-outlined">remove</span>
+              </button>
+              <input id="lecturesPerDay" type="number" value="5" min="1" max="12"
+                class="w-24 text-center text-4xl font-headline font-extrabold bg-transparent border-b-4 border-primary focus:ring-0 focus:border-secondary transition-all py-2 text-primary" />
+              <button class="stepper-btn" data-target="lecturesPerDay" data-action="increment">
+                <span class="material-symbols-outlined">add</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Attendance Type & Input Mode -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Attendance Type -->
+            <div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col card-shadow">
+              <h3 class="font-headline text-lg font-bold mb-2">Current Status</h3>
+              <p class="text-on-surface-variant text-sm mb-6">Is your attendance above or below 75%?</p>
+              <div class="mt-auto flex flex-col gap-3">
+                <label class="radio-card has-[:checked]:border-secondary has-[:checked]:bg-secondary-container/10">
+                  <input checked name="attendanceType" type="radio" value="above" class="hidden" />
+                  <span class="material-symbols-outlined mr-3 text-secondary">trending_up</span>
+                  <span class="font-medium">Above 75%</span>
+                </label>
+                <label class="radio-card has-[:checked]:border-error has-[:checked]:bg-error-container/10">
+                  <input name="attendanceType" type="radio" value="below" class="hidden" />
+                  <span class="material-symbols-outlined mr-3 text-error">trending_down</span>
+                  <span class="font-medium">Below 75%</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Input Mode -->
+            <div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col card-shadow">
+              <h3 class="font-headline text-lg font-bold mb-2">Input Method</h3>
+              <p class="text-on-surface-variant text-sm mb-6">How would you like to provide your data?</p>
+              <div class="mt-auto flex flex-col gap-3">
+                <label class="radio-card has-[:checked]:border-primary has-[:checked]:bg-primary-fixed">
+                  <input checked name="inputMode" type="radio" value="exact" class="hidden" />
+                  <span class="material-symbols-outlined mr-3 text-primary">pin</span>
+                  <span class="font-medium">Exact percentage</span>
+                </label>
+                <label class="radio-card has-[:checked]:border-primary has-[:checked]:bg-primary-fixed">
+                  <input name="inputMode" type="radio" value="range" class="hidden" />
+                  <span class="material-symbols-outlined mr-3 text-primary">unfold_more</span>
+                  <span class="font-medium">Approximate range</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Attendance Value Input -->
+          <div class="bg-surface-container-low rounded-xl p-8 border border-outline-variant/10 min-h-[200px] flex items-center justify-center card-shadow">
+            <div class="max-w-md w-full text-center">
+              <!-- Exact Input -->
+              <div id="exact-input-container">
+                <label class="block font-headline text-lg font-bold mb-4">Enter your attendance %</label>
+                <div class="flex items-center justify-center">
+                  <input id="attendanceExact" type="number" min="0" max="100" placeholder="00" value=""
+                    class="w-32 text-center text-5xl font-headline font-extrabold bg-transparent border-b-4 border-primary focus:ring-0 focus:border-secondary transition-all py-2 text-primary" />
+                  <span class="text-3xl font-headline font-bold text-on-surface-variant ml-2">%</span>
+                </div>
+              </div>
+              <!-- Range Input -->
+              <div id="range-input-container" class="hidden">
+                <label class="block font-headline text-lg font-bold mb-4">Select your attendance range</label>
+                <div class="relative group">
+                  <select id="attendanceRange" class="w-full appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg py-4 px-5 text-on-surface focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all cursor-pointer font-medium">
+                    <!-- Populated dynamically -->
+                  </select>
+                  <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">
+                    <span class="material-symbols-outlined">expand_more</span>
+                  </div>
+                </div>
+              </div>
+              <p class="text-on-surface-variant text-sm mt-6 italic">This will be used as the baseline for your goal calculation.</p>
+            </div>
+          </div>
+
+          <!-- Navigation -->
+          <div class="flex justify-between pt-4">
+            <button id="btn-back-to-landing" class="px-8 py-4 bg-surface-container-high text-on-surface-variant rounded-lg font-bold flex items-center gap-2 hover:bg-surface-container-highest transition-all">
+              <span class="material-symbols-outlined">arrow_back</span> Back
+            </button>
+            <button id="btn-to-step2" class="group px-10 py-4 primary-gradient text-on-primary font-headline font-bold rounded-lg card-shadow hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-2">
+              <span>Proceed to Step 2</span>
+              <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────── -->
+    <!-- SCREEN 2: SCHEDULE & HOLIDAYS (Step 2)     -->
+    <!-- ─────────────────────────────────────────── -->
+    <section id="screen-step2" class="screen hidden">
+      <div class="max-w-5xl mx-auto px-6 py-8">
+        <!-- Progress -->
+        <div class="mb-12 animate-fadeIn">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-bold text-primary tracking-widest uppercase font-label">Step 2 of 3: Schedule & Dates</span>
+            <span class="text-2xl font-extrabold text-on-surface font-headline">66%</span>
+          </div>
+          <div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+            <div class="h-full progress-bar-gradient rounded-full transition-all duration-500" style="width: 66%"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-slideUp">
+          <!-- Left Column -->
+          <div class="lg:col-span-7 space-y-8">
+            <!-- Working Days -->
+            <div class="bg-surface-container-lowest rounded-xl p-8 card-shadow">
+              <h2 class="text-xl font-bold font-headline text-on-surface mb-2">Working Days</h2>
+              <p class="text-on-surface-variant text-sm mb-6">Select which days you attend college.</p>
+              <div class="flex flex-wrap gap-3" id="working-days-selector">
+                <button class="day-btn" data-day="0">Su</button>
+                <button class="day-btn active" data-day="1">Mo</button>
+                <button class="day-btn active" data-day="2">Tu</button>
+                <button class="day-btn active" data-day="3">We</button>
+                <button class="day-btn active" data-day="4">Th</button>
+                <button class="day-btn active" data-day="5">Fr</button>
+                <button class="day-btn" data-day="6">Sa</button>
+              </div>
+            </div>
+
+            <!-- Academic Timeline -->
+            <div class="bg-surface-container-lowest rounded-xl p-8 card-shadow">
+              <h2 class="text-xl font-bold font-headline text-on-surface mb-6">Academic Timeline</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                  <label class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider">Semester Start</label>
+                  <input id="semesterStart" type="date" value=""
+                    class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:bg-primary-fixed transition-all outline-none text-on-surface" />
+                </div>
+                <div class="space-y-2">
+                  <label class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider">Semester End</label>
+                  <input id="semesterEnd" type="date" value=""
+                    class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:bg-primary-fixed transition-all outline-none text-on-surface" />
+                </div>
+                <div class="md:col-span-2 space-y-2">
+                  <label class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider">Today's Date (Auto)</label>
+                  <div id="today-display" class="w-full bg-surface-container-high rounded-lg px-4 py-3 text-on-surface-variant flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary">calendar_today</span>
+                    <span id="today-text">Loading...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lab Config -->
+            <div class="bg-surface-container-lowest rounded-xl p-8 card-shadow">
+              <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold font-headline text-on-surface">Lab Sessions</h2>
+                <div class="flex bg-surface-container-low p-1 rounded-lg" id="lab-toggle">
+                  <button class="lab-toggle-btn" data-lab="false">No</button>
+                  <button class="lab-toggle-btn active" data-lab="false">No</button>
+                </div>
+              </div>
+              <!-- Replaced with proper toggle -->
+              <div class="flex items-center gap-4 mb-6">
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="labEnabled" class="sr-only peer" />
+                  <div class="w-14 h-7 bg-surface-container-highest peer-focus:ring-2 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary transition-colors"></div>
+                  <span class="ms-3 text-sm font-bold text-on-surface">Enable Lab Sessions</span>
+                </label>
+              </div>
+
+              <div id="lab-config" class="hidden space-y-6">
+                <div>
+                  <label class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider mb-4 block">Lab Days</label>
+                  <div class="flex flex-wrap gap-3" id="lab-days-selector">
+                    <button class="day-btn" data-day="0">Su</button>
+                    <button class="day-btn" data-day="1">Mo</button>
+                    <button class="day-btn" data-day="2">Tu</button>
+                    <button class="day-btn" data-day="3">We</button>
+                    <button class="day-btn" data-day="4">Th</button>
+                    <button class="day-btn" data-day="5">Fr</button>
+                    <button class="day-btn" data-day="6">Sa</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div class="p-5 bg-surface-container-high rounded-xl">
+                    <p class="font-bold text-on-surface text-sm mb-1">Slots Consumed</p>
+                    <p class="text-xs text-on-surface-variant mb-3">Time slots a lab replaces</p>
+                    <input id="labSlotsConsumed" type="number" value="2" min="1" max="8"
+                      class="w-full bg-surface-container-lowest border-none rounded-lg px-4 py-3 text-center text-xl font-bold text-primary focus:ring-2 focus:ring-primary/20 outline-none" />
+                  </div>
+                  <div class="p-5 bg-surface-container-high rounded-xl">
+                    <p class="font-bold text-on-surface text-sm mb-1">Lab Equivalent</p>
+                    <p class="text-xs text-on-surface-variant mb-3">Attendance weight of the lab</p>
+                    <input id="labEquivalent" type="number" value="2" min="1" max="8"
+                      class="w-full bg-surface-container-lowest border-none rounded-lg px-4 py-3 text-center text-xl font-bold text-primary focus:ring-2 focus:ring-primary/20 outline-none" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Holidays -->
+          <div class="lg:col-span-5 space-y-8">
+            <div class="bg-surface-container-lowest rounded-xl p-8 sticky top-24 card-shadow">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold font-headline text-on-surface">Holidays</h2>
+                <span id="holiday-count" class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant text-xs font-bold rounded-full">0 Marked</span>
+              </div>
+              <p class="text-on-surface-variant text-sm mb-4 leading-relaxed">
+                Add dates for campus holidays, breaks, or cultural events. These will be excluded from the calculation.
+              </p>
+
+              <!-- Add Holiday -->
+              <div class="flex gap-2 mb-4">
+                <input id="holiday-input" type="date" class="flex-1 bg-surface-container-low border-none rounded-lg px-4 py-2.5 text-on-surface focus:ring-2 focus:ring-primary/20 outline-none text-sm" />
+                <button id="btn-add-holiday" class="px-4 py-2.5 bg-primary text-on-primary rounded-lg font-bold text-sm flex items-center gap-1 hover:opacity-90 transition-all">
+                  <span class="material-symbols-outlined text-sm">add</span> Add
+                </button>
+              </div>
+
+              <!-- Holiday List -->
+              <div id="holiday-list" class="space-y-2 max-h-[300px] overflow-y-auto pr-1">
+                <div class="text-center text-on-surface-variant text-sm py-8 italic">No holidays added yet</div>
+              </div>
+
+              <div class="mt-4 flex items-center gap-4 text-xs font-bold text-on-surface-variant uppercase">
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-tertiary-fixed"></span> Holiday</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="mt-12 flex items-center justify-between bg-surface-container-lowest p-6 rounded-2xl card-shadow">
+          <button id="btn-back-to-step1" class="px-8 py-4 bg-secondary-fixed-dim text-on-secondary-fixed-variant rounded-lg font-bold flex items-center gap-2 hover:opacity-90 transition-all">
+            <span class="material-symbols-outlined">arrow_back</span> Previous
+          </button>
+          <button id="btn-calculate" class="px-12 py-4 primary-gradient text-on-primary rounded-lg font-bold text-lg flex items-center gap-3 card-shadow hover:scale-[1.02] active:scale-95 transition-all">
+            <span id="btn-calc-text">Calculate Analysis</span>
+            <span id="btn-calc-icon" class="material-symbols-outlined">analytics</span>
+            <span id="btn-calc-spinner" class="hidden animate-spin">
+              <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────── -->
+    <!-- SCREEN 3: RESULTS                           -->
+    <!-- ─────────────────────────────────────────── -->
+    <section id="screen-results" class="screen hidden">
+      <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- Header -->
+        <header class="mb-12 animate-fadeIn">
+          <h1 class="text-[1.75rem] font-extrabold font-headline text-on-surface mb-2 tracking-tight">Analysis Complete</h1>
+          <p id="result-subtitle" class="text-on-surface-variant font-body">Here is your academic attendance forecast.</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 animate-slideUp">
+          <!-- Hero Metric Card -->
+          <div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-8 flex flex-col items-center md:items-start relative overflow-hidden card-shadow">
+            <div class="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
+              <span class="material-symbols-outlined text-[12rem]">analytics</span>
+            </div>
+            <div class="flex flex-col md:flex-row items-center gap-12 w-full">
+              <!-- Circular Progress -->
+              <div class="relative w-48 h-48 flex items-center justify-center">
+                <svg class="w-full h-full transform -rotate-90">
+                  <circle class="text-surface-container-highest" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="12"></circle>
+                  <circle id="progress-circle" class="text-primary transition-all duration-1000" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-dasharray="552.92" stroke-dashoffset="552.92" stroke-width="12" stroke-linecap="round"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="result-percent" class="text-4xl font-extrabold font-headline text-on-surface">0%</span>
+                  <span class="text-[0.75rem] font-bold text-on-surface-variant uppercase tracking-widest">Current</span>
+                </div>
+              </div>
+              <!-- Impact Message -->
+              <div class="flex-1 space-y-4">
+                <div id="result-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full">
+                  <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;" id="result-badge-icon">info</span>
+                  <span id="result-badge-text" class="text-xs font-bold font-label tracking-wide uppercase">Loading</span>
+                </div>
+                <h2 id="result-headline" class="text-3xl font-headline font-extrabold text-on-surface leading-tight"></h2>
+                <p id="result-description" class="text-on-surface-variant leading-relaxed"></p>
+                <!-- Progress Bar -->
+                <div class="pt-4 space-y-2" id="result-progress-section">
+                  <div class="flex justify-between text-xs font-bold font-label text-on-surface-variant">
+                    <span id="result-progress-label">PROGRESS</span>
+                    <span id="result-progress-value">0%</span>
+                  </div>
+                  <div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                    <div id="result-progress-bar" class="h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Card -->
+          <div class="md:col-span-4 bg-surface-container-low rounded-xl p-8 flex flex-col justify-between card-shadow">
+            <div>
+              <span id="result-secondary-label" class="text-[0.75rem] font-bold text-on-surface-variant uppercase tracking-widest block mb-4">Safe Buffer</span>
+              <div class="flex items-baseline gap-2 mb-2">
+                <span id="result-secondary-value" class="text-5xl font-extrabold font-headline text-on-surface">0</span>
+                <span class="text-xl font-bold text-on-surface-variant">Lectures</span>
+              </div>
+              <p id="result-secondary-desc" class="text-on-surface-variant text-sm leading-relaxed"></p>
+            </div>
+            <div class="mt-8 p-4 bg-surface-container-lowest rounded-lg">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+                  <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-on-surface uppercase tracking-tight">Pro Tip</p>
+                  <p id="result-pro-tip" class="text-xs text-on-surface-variant">Keep a steady pace for best results.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Breakdown -->
+          <div class="md:col-span-12">
+            <div class="bg-surface-container-lowest rounded-xl overflow-hidden card-shadow">
+              <div class="px-8 py-6 border-b border-outline-variant/15">
+                <h3 class="text-xl font-bold font-headline text-on-surface">Calculation Parameters</h3>
+              </div>
+              <div class="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-outline-variant/15">
+                <div class="p-6 md:p-8">
+                  <p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Total Lectures</p>
+                  <p id="bd-total" class="text-2xl font-bold font-headline text-on-surface">-</p>
+                </div>
+                <div class="p-6 md:p-8">
+                  <p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Attended</p>
+                  <p id="bd-attended" class="text-2xl font-bold font-headline text-on-surface">-</p>
+                </div>
+                <div class="p-6 md:p-8">
+                  <p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Remaining</p>
+                  <p id="bd-remaining" class="text-2xl font-bold font-headline text-on-surface">-</p>
+                </div>
+                <div class="p-6 md:p-8">
+                  <p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Current %</p>
+                  <p id="bd-current" class="text-2xl font-bold font-headline text-on-surface">-</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="mt-12 flex flex-col sm:flex-row justify-center gap-4">
+          <button id="btn-recalculate" class="px-8 py-4 primary-gradient text-on-primary rounded-lg font-bold flex items-center justify-center gap-3 card-shadow hover:opacity-90 active:scale-95 transition-all">
+            <span class="material-symbols-outlined">refresh</span> Recalculate
+          </button>
+          <button id="btn-new-calc" class="px-8 py-4 bg-surface-container-high text-on-surface-variant rounded-lg font-bold flex items-center justify-center gap-3 hover:bg-surface-container-highest transition-all">
+            <span class="material-symbols-outlined">add</span> New Calculation
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────── -->
+    <!-- ERROR MODAL                                 -->
+    <!-- ─────────────────────────────────────────── -->
+    <div id="error-modal" class="fixed inset-0 z-[100] flex items-center justify-center hidden">
+      <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" id="error-modal-backdrop"></div>
+      <div class="relative bg-surface-container-lowest rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl animate-fadeIn">
+        <div class="w-14 h-14 rounded-full bg-error-container flex items-center justify-center mx-auto mb-4">
+          <span class="material-symbols-outlined text-on-error-container text-3xl" style="font-variation-settings: 'FILL' 1;">error</span>
+        </div>
+        <h3 class="text-xl font-bold font-headline text-center text-on-surface mb-2">Something went wrong</h3>
+        <p id="error-modal-message" class="text-on-surface-variant text-center mb-6">An unexpected error occurred.</p>
+        <button id="error-modal-close" class="w-full py-3 bg-primary text-on-primary rounded-lg font-bold hover:opacity-90 transition-all">Got It</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- ▌ FOOTER                                    -->
+  <!-- ═══════════════════════════════════════════ -->
+  <footer class="bg-slate-50 py-12 px-6 mt-auto">
+    <div class="grid grid-cols-1 gap-8 max-w-7xl mx-auto">
+      <div class="space-y-4 text-center">
+        <div class="text-lg font-bold text-sky-900 font-headline">AttendancePro</div>
+        <p class="text-slate-500 font-body text-sm uppercase tracking-widest font-medium">© 2025 AttendancePro. Empowering Academic Excellence.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application JS -->
+  <script src="/js/app.js"></script>
+</body>
+</html>
