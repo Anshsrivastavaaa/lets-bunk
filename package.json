@@ -1,10 +1,12 @@
 {
-  "name": "project-2",
+  "name": "attendancepro-api",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "AttendancePro - Backend API for College Attendance Calculator",
+  "main": "server/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "test": "node server/tests/test.js"
   },
   "keywords": [],
   "author": "",
