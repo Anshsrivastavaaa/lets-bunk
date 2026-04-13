@@ -596,9 +596,9 @@ function resetForm() {
 window.removeHoliday = removeHoliday;
 
 function initMarquee() {
-  const header = document.querySelector('header');
   const copies = document.querySelectorAll('.floating-text');
   if (copies.length < 2) return;
+  const track = copies[0].parentElement;
 
   const speed = 80;
   let pos = 0;
@@ -607,7 +607,7 @@ function initMarquee() {
   function animate(now) {
     const dt = (now - lastTime) / 1000;
     lastTime = now;
-    const trackW = header.offsetWidth;
+    const trackW = track.offsetWidth;
 
     pos = (pos + speed * dt) % trackW;
 
