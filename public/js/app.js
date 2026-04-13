@@ -428,9 +428,14 @@ function renderResults(result) {
   // Current attendance percentage
   const currentPct = bd.currentAttendance || 0;
 
+  // For impossible cases, show the best-case attendance in the circle
+  const displayPct = (isBelow && !result.isPossible && bd.bestPossibleAttendance != null)
+    ? bd.bestPossibleAttendance
+    : currentPct;
+
   // Animated circle progress
   const circumference = 552.92;
-  const offset = circumference - (currentPct / 100) * circumference;
+  const offset = circumference - (displayPct / 100) * circumference;
   const circle = $('#progress-circle');
 
   // Set color based on status
@@ -447,8 +452,14 @@ function renderResults(result) {
     circle.style.strokeDashoffset = offset;
   }, 100);
 
-  // Percentage display
-  $('#result-percent').textContent = `${currentPct}%`;
+  // Percentage display — show best possible when impossible, current otherwise
+  if (isBelow && !result.isPossible && bd.bestPossibleAttendance != null) {
+    $('#result-percent').textContent = `${displayPct}%`;
+    $('#result-circle-label').textContent = 'Best Case';
+  } else {
+    $('#result-percent').textContent = `${currentPct}%`;
+    $('#result-circle-label').textContent = 'Current';
+  }
 
   // Badge
   const badge = $('#result-badge');
@@ -471,7 +482,8 @@ function renderResults(result) {
     if (result.isPossible) {
       $('#result-headline').innerHTML = `You need to attend <span class="text-tertiary">${needed} more lecture(s)</span> to reach 75%.`;
     } else {
-      $('#result-headline').innerHTML = `<span class="text-error">Impossible</span> to reach 75% this semester.`;
+      const bestPct = bd.bestPossibleAttendance || 0;
+      $('#result-headline').innerHTML = `Even after attending all lectures, you can only reach <span class="text-error">${bestPct}%</span> — below the 75% target.`;
     }
   } else {
     const bunk = result.inputMode === 'range' ? result.bunkAllowed.safe : result.bunkAllowed;
@@ -490,12 +502,19 @@ function renderResults(result) {
   if (isBelow && result.isPossible) {
     const needed = result.inputMode === 'range' ? result.lecturesNeeded.safe : result.lecturesNeeded;
     const remaining = bd.remainingLectures;
-    const progressPct = remaining > 0 ? Math.round(((remaining - needed) / remaining) * 100) : 0;
     progressSection.classList.remove('hidden');
     $('#result-progress-label').textContent = 'FEASIBILITY';
     $('#result-progress-value').textContent = `${Math.max(0, 100 - Math.round((needed / remaining) * 100))}% BUFFER`;
     $('#result-progress-bar').style.width = `${Math.max(5, 100 - Math.round((needed / remaining) * 100))}%`;
     $('#result-progress-bar').className = 'h-full rounded-full transition-all duration-1000 bg-gradient-to-r from-tertiary to-tertiary-container';
+  } else if (isBelow && !result.isPossible) {
+    // Show how far from 75% the best-case still is
+    const bestPct = bd.bestPossibleAttendance || 0;
+    progressSection.classList.remove('hidden');
+    $('#result-progress-label').textContent = 'BEST POSSIBLE vs TARGET';
+    $('#result-progress-value').textContent = `${bestPct}% / 75%`;
+    $('#result-progress-bar').style.width = `${Math.min(100, Math.round((bestPct / 75) * 100))}%`;
+    $('#result-progress-bar').className = 'h-full rounded-full transition-all duration-1000 bg-gradient-to-r from-error to-tertiary-container';
   } else if (!isBelow) {
     const bunk = result.inputMode === 'range' ? result.bunkAllowed.safe : result.bunkAllowed;
     const remaining = bd.remainingLectures;
@@ -513,13 +532,16 @@ function renderResults(result) {
   if (isBelow) {
     const needed = result.inputMode === 'range' ? result.lecturesNeeded.safe : result.lecturesNeeded;
     const perDay = result.lecturesPerDayRequired;
-    $('#result-secondary-label').textContent = 'Lectures Needed';
-    $('#result-secondary-value').textContent = needed;
     if (result.isPossible) {
+      $('#result-secondary-label').textContent = 'Lectures Needed';
+      $('#result-secondary-value').textContent = needed;
       $('#result-secondary-desc').textContent = `Attend approximately ${perDay} lecture(s) per working day to reach the 75% target.`;
       $('#result-pro-tip').textContent = 'Front-load your attendance early to build a safety net.';
     } else {
-      $('#result-secondary-desc').textContent = `You need ${needed} but only ${bd.remainingLectures} remain. Focus on maximizing what's left.`;
+      const bestPct = bd.bestPossibleAttendance || 0;
+      $('#result-secondary-label').textContent = 'Best Possible';
+      $('#result-secondary-value').textContent = `${bestPct}%`;
+      $('#result-secondary-desc').textContent = `Even attending all ${bd.remainingLectures} remaining lecture(s) will only get you to ${bestPct}%. You need ${needed} but only ${bd.remainingLectures} are left.`;
       $('#result-pro-tip').textContent = 'Talk to your academic advisor about your options.';
     }
   } else {
@@ -540,7 +562,12 @@ function renderResults(result) {
   $('#bd-total').textContent = bd.totalLectures;
   $('#bd-attended').textContent = bd.attendedLectures;
   $('#bd-remaining').textContent = bd.remainingLectures;
-  $('#bd-current').textContent = `${currentPct}%`;
+  // Show best-case % for impossible scenarios, current % otherwise
+  if (isBelow && !result.isPossible && bd.bestPossibleAttendance != null) {
+    $('#bd-current').textContent = `${bd.bestPossibleAttendance}%`;
+  } else {
+    $('#bd-current').textContent = `${currentPct}%`;
+  }
 }
 
 // ═══════════════════════════════════════════════════════════════

@@ -170,11 +170,16 @@ function calculateBelow(attended, totalLectures, remainingLectures, remainingWor
     ? parseFloat((((attended + lecturesNeeded) / totalLectures) * 100).toFixed(2))
     : 0;
 
+  // Best possible: what % would they reach if they attend ALL remaining lectures?
+  const bestPossibleAttendance = totalLectures > 0
+    ? parseFloat((((attended + remainingLectures) / totalLectures) * 100).toFixed(2))
+    : 0;
+
   let message;
   if (lecturesNeeded === 0) {
     message = 'You are already at or above the 75% threshold. No additional lectures needed!';
   } else if (!isPossible) {
-    message = `It is not possible to reach 75% attendance. You need ${lecturesNeeded} lecture(s), but only ${remainingLectures} remain in the semester.`;
+    message = `Even if you attend all ${remainingLectures} remaining lecture(s), your attendance can only reach ${bestPossibleAttendance}%, which is still below the 75% target. You need ${lecturesNeeded} but only ${remainingLectures} remain.`;
   } else {
     message = `You need to attend ${lecturesNeeded} more lecture(s) to reach 75%. That's approximately ${lecturesPerDayRequired} lecture(s) per working day.`;
   }
@@ -197,6 +202,7 @@ function calculateBelow(attended, totalLectures, remainingLectures, remainingWor
       attendedLectures: attended,
       currentAttendance,
       projectedAttendance,
+      bestPossibleAttendance,
       deficit: parseFloat((TARGET_PERCENT * 100 - currentAttendance).toFixed(2)),
     },
   };

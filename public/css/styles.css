@@ -1,9 +1,4 @@
-/* ═══════════════════════════════════════════════════════════════
-   AttendancePro — Design System Stylesheet
-   "The Academic Pulse" — Editorial Utility Design
-   ═══════════════════════════════════════════════════════════════ */
 
-/* ─── Base Reset ──────────────────────────────────────────────── */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -16,12 +11,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ─── Material Symbols ────────────────────────────────────────── */
+/* ─── Material Symbols */
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
 
-/* ─── Gradients ───────────────────────────────────────────────── */
+/* ─── Gradients  */
 .primary-gradient {
   background: linear-gradient(135deg, #004b71 0%, #006494 100%);
 }
@@ -30,12 +25,12 @@ body {
   background: linear-gradient(135deg, #2c694e 0%, #aeeecb 100%);
 }
 
-/* ─── Card Shadows (Tinted Ambient) ──────────────────────────── */
+/* ─── Card Shadows (Tinted Ambient) */
 .card-shadow {
   box-shadow: 0px 20px 40px rgba(0, 75, 113, 0.05);
 }
 
-/* ─── Screen Management ──────────────────────────────────────── */
+/* ─── Screen Management  */
 .screen {
   display: none;
 }
@@ -44,7 +39,7 @@ body {
   display: block;
 }
 
-/* ─── Animations ──────────────────────────────────────────────── */
+/* ─── Animations */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -73,7 +68,7 @@ body {
   animation: pulse-glow 0.8s ease-in-out;
 }
 
-/* ─── Radio Cards ─────────────────────────────────────────────── */
+/* ─── Radio Cards  */
 .radio-card {
   display: flex;
   align-items: center;
@@ -89,7 +84,7 @@ body {
   background: rgba(203, 230, 255, 0.3);
 }
 
-/* ─── Day Selector Buttons ─────────────────────────────────────── */
+/* ─── Day Selector Buttons  */
 .day-btn {
   width: 3rem;
   height: 3rem;
@@ -115,7 +110,7 @@ body {
   box-shadow: 0 0 0 2px rgba(44, 105, 78, 0.2);
 }
 
-/* ─── Stepper Buttons ──────────────────────────────────────────── */
+/* ─── Stepper Buttons */
 .stepper-btn {
   width: 3rem;
   height: 3rem;
@@ -138,7 +133,7 @@ body {
   transform: scale(0.92);
 }
 
-/* ─── Holiday Chip ─────────────────────────────────────────────── */
+/* ─── Holiday Chip */
 .holiday-chip {
   display: flex;
   align-items: center;
@@ -167,7 +162,7 @@ body {
   opacity: 1;
 }
 
-/* ─── Number Input Arrows Hide ─────────────────────────────────── */
+/* ─── Number Input Arrows Hide */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
@@ -177,7 +172,7 @@ input[type="number"] {
   -moz-appearance: textfield;
 }
 
-/* ─── Scrollbar Styling ────────────────────────────────────────── */
+/* ─── Scrollbar Styling */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -192,7 +187,7 @@ input[type="number"] {
   background: #707880;
 }
 
-/* ─── Loading Spinner ──────────────────────────────────────────── */
+/* ─── Loading Spinner */
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
@@ -200,7 +195,7 @@ input[type="number"] {
   animation: spin 1s linear infinite;
 }
 
-/* ─── Responsive Adjustments ───────────────────────────────────── */
+/* ─── Responsive Adjustments  */
 @media (max-width: 768px) {
   .day-btn {
     width: 2.5rem;
