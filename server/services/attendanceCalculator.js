@@ -179,9 +179,9 @@ function calculateBelow(attended, totalLectures, remainingLectures, remainingWor
   if (lecturesNeeded === 0) {
     message = 'You are already at or above the 75% threshold. No additional lectures needed!';
   } else if (!isPossible) {
-    message = `You need ${lecturesNeeded} lecture(s) to reach 75%, but you only have ${remainingLectures} lecture(s) left — which will only bring your attendance up to ${bestPossibleAttendance}%. Unfortunately, reaching 75% is not possible this semester.`;
+    message = `You only have ${remainingLectures} lecture(s) left, which will bring your attendance up to ${bestPossibleAttendance}%. Reaching 75% is not possible this semester.`;
   } else {
-    message = `You need to attend ${lecturesNeeded} more lecture(s) to reach 75%. That's approximately ${lecturesPerDayRequired} lecture(s) per working day. You have ${remainingLectures} lecture(s) remaining — if you attend all of them, your attendance will reach ${bestPossibleAttendance}%.`;
+    message = `That's approximately ${lecturesPerDayRequired} lecture(s) per working day. You have ${remainingLectures} lecture(s) remaining — attending all of them will take you to ${bestPossibleAttendance}%.`;
   }
 
   return {

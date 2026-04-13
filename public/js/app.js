@@ -531,17 +531,18 @@ function renderResults(result) {
   // Secondary card
   if (isBelow) {
     const needed = result.inputMode === 'range' ? result.lecturesNeeded.safe : result.lecturesNeeded;
-    const perDay = result.lecturesPerDayRequired;
     if (result.isPossible) {
-      $('#result-secondary-label').textContent = 'Lectures Needed';
-      $('#result-secondary-value').textContent = needed;
-      $('#result-secondary-desc').textContent = `Attend approximately ${perDay} lecture(s) per working day to reach the 75% target.`;
+      $('#result-secondary-label').textContent = 'Remaining Lectures';
+      $('#result-secondary-value').textContent = bd.remainingLectures;
+      const bestPct = bd.bestPossibleAttendance || 0;
+      $('#result-secondary-desc').textContent = `You need ${needed} out of these ${bd.remainingLectures} to hit 75%. Attending all would take you to ${bestPct}%.`;
       $('#result-pro-tip').textContent = 'Front-load your attendance early to build a safety net.';
     } else {
       const bestPct = bd.bestPossibleAttendance || 0;
       $('#result-secondary-label').textContent = 'Best Possible';
       $('#result-secondary-value').textContent = `${bestPct}%`;
-      $('#result-secondary-desc').textContent = `Even attending all ${bd.remainingLectures} remaining lecture(s) will only get you to ${bestPct}%. You need ${needed} but only ${bd.remainingLectures} are left.`;
+      const gap = parseFloat((75 - bestPct).toFixed(2));
+      $('#result-secondary-desc').textContent = `You'd still fall short of 75% by ${gap}% even with perfect attendance from here.`;
       $('#result-pro-tip').textContent = 'Talk to your academic advisor about your options.';
     }
   } else {
