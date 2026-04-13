@@ -1,26 +1,15 @@
-/**
- * AttendancePro — Frontend Application Logic
- * Handles wizard navigation, form state, API calls, and result rendering.
- */
 
-// ═══════════════════════════════════════════════════════════════
-// ▌ STATE
-// ═══════════════════════════════════════════════════════════════
 const state = {
   currentScreen: 'landing',
   holidays: [],
   lastResult: null,
 };
 
-// ═══════════════════════════════════════════════════════════════
-// ▌ DOM HELPERS
-// ═══════════════════════════════════════════════════════════════
+
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => document.querySelectorAll(sel);
 
-// ═══════════════════════════════════════════════════════════════
-// ▌ SCREEN NAVIGATION
-// ═══════════════════════════════════════════════════════════════
+
 function showScreen(screenId) {
   $$('.screen').forEach((s) => s.classList.remove('active'));
   const target = $(`#screen-${screenId}`);
@@ -32,9 +21,7 @@ function showScreen(screenId) {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════
-// ▌ INITIALIZE
-// ═══════════════════════════════════════════════════════════════
+
 document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initStep1();
@@ -43,9 +30,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initDefaultDates();
 });
 
-// ═══════════════════════════════════════════════════════════════
-// ▌ NAVIGATION BINDINGS
-// ═══════════════════════════════════════════════════════════════
+
+
 function initNavigation() {
   // Landing → Step 1
   $('#btn-start').addEventListener('click', () => showScreen('step1'));
@@ -90,9 +76,8 @@ function initNavigation() {
   });
 }
 
-// ═══════════════════════════════════════════════════════════════
-// ▌ STEP 1: Academic Profile
-// ═══════════════════════════════════════════════════════════════
+
+
 function initStep1() {
   // Attendance type & input mode radio toggles
   $$('input[name="inputMode"]').forEach((radio) => {
@@ -150,6 +135,14 @@ function populateRangeOptions(type) {
     ];
   } else {
     options = [
+      { value: '10-15', label: '10 – 15%' },
+      { value: '15-20', label: '15 – 20%' },
+      { value: '20-25', label: '20 – 25%' },
+      { value: '25-30', label: '25 – 30%' },
+      { value: '30-35', label: '30 – 35%' },
+      { value: '35-40', label: '35 – 40%' },
+      { value: '40-45', label: '40 – 45%' },
+      { value: '45-50', label: '45 – 50%' },
       { value: '50-55', label: '50 – 55%' },
       { value: '55-60', label: '55 – 60%' },
       { value: '60-65', label: '60 – 65%' },
@@ -180,9 +173,6 @@ function validateStep1() {
   return true;
 }
 
-// ═══════════════════════════════════════════════════════════════
-// ▌ STEP 2: Schedule & Holidays
-// ═══════════════════════════════════════════════════════════════
 function initStep2() {
   // Working day toggles
   $('#working-days-selector').addEventListener('click', (e) => {
@@ -294,9 +284,6 @@ function renderHolidays() {
     .join('');
 }
 
-// ═══════════════════════════════════════════════════════════════
-// ▌ FORM COLLECTION & API CALL
-// ═══════════════════════════════════════════════════════════════
 function collectFormData() {
   const collegeType = $('#collegeType').value;
   const lecturesPerDay = parseInt($('#lecturesPerDay').value) || 5;
@@ -418,9 +405,6 @@ async function handleCalculate() {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════
-// ▌ RESULT RENDERING
-// ═══════════════════════════════════════════════════════════════
 function renderResults(result) {
   const bd = result.breakdown;
   const isBelow = result.resultType === 'below';
@@ -571,9 +555,6 @@ function renderResults(result) {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════
-// ▌ UTILITIES
-// ═══════════════════════════════════════════════════════════════
 function showError(message) {
   $('#error-modal-message').textContent = message;
   $('#error-modal').classList.remove('hidden');

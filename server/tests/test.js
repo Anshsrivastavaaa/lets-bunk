@@ -20,7 +20,7 @@ function assert(condition, testName) {
   }
 }
 
-// ─── VALIDATION TESTS ──────────────────────────────────────────────────────────
+
 console.log('\n🧪 Validation Tests');
 console.log('─'.repeat(50));
 
@@ -89,7 +89,7 @@ console.log('─'.repeat(50));
   assert(!r.valid, 'Rejects zero lecturesPerDay');
 }
 
-// ─── DATE HELPER TESTS ────────────────────────────────────────────────────────
+
 console.log('\n🧪 Date Helper Tests');
 console.log('─'.repeat(50));
 
@@ -139,7 +139,7 @@ console.log('─'.repeat(50));
   assert(lectures === 29, 'Lab additive: 2 lab days each add equivalent');
 }
 
-// ─── CALCULATION LOGIC TESTS ───────────────────────────────────────────────────
+
 console.log('\n🧪 Calculation Logic Tests');
 console.log('─'.repeat(50));
 
@@ -211,7 +211,7 @@ console.log('─'.repeat(50));
   assert(neededMin === 6, 'Range: safe result uses min attendance');
 }
 
-// ─── SUMMARY ────────────────────────────────────────────────────────────────────
+
 console.log('\n' + '═'.repeat(50));
 console.log(`  Results: ${passed} passed, ${failed} failed, ${passed + failed} total`);
 console.log('═'.repeat(50));

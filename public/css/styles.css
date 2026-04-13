@@ -146,6 +146,26 @@ body {
   color: #3e0400;
   animation: fadeIn 0.3s ease-out;
 }
+.floating-text {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgb(0, 0, 0);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  pointer-events: none;
+  white-space: nowrap;
+  will-change: transform;
+  animation: scrollLeft 100s linear infinite;
+}
+
+@keyframes scrollLeft {
+  0%   { transform: translateX(-100%) translateY(-50%); }
+  100% { transform: translateX(calc(100vw + 100%)) translateY(-50%); }
+}
 
 .holiday-chip button {
   background: none;
