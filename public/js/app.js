@@ -162,11 +162,20 @@ function populateRangeOptions(type) {
 
 function validateStep1() {
   const inputMode = $('input[name="inputMode"]:checked').value;
+  const attendanceType = $('input[name="attendanceType"]:checked').value;
 
   if (inputMode === 'exact') {
     const val = parseFloat($('#attendanceExact').value);
     if (isNaN(val) || val < 0 || val > 100) {
       showError('Please enter a valid attendance percentage (0–100).');
+      return false;
+    }
+    if (attendanceType === 'above' && val < 75) {
+      showError('You selected "Above 75%" but entered ' + val + '%. Please select "Below 75%" or enter a value ≥ 75.');
+      return false;
+    }
+    if (attendanceType === 'below' && val >= 75) {
+      showError('You selected "Below 75%" but entered ' + val + '%. Please select "Above 75%" or enter a value less than 75.');
       return false;
     }
   }

@@ -47,6 +47,13 @@ function validateInput(body) {
     if (typeof attendanceValue !== 'number' || attendanceValue < 0 || attendanceValue > 100) {
       return { valid: false, error: '"attendanceValue" must be a number between 0 and 100 for exact mode.' };
     }
+    // Cross-validate: attendanceType must match the value
+    if (attendanceType === 'above' && attendanceValue < 75) {
+      return { valid: false, error: `You selected "Above 75%" but entered ${attendanceValue}%. Attendance must be ≥ 75 for this option.` };
+    }
+    if (attendanceType === 'below' && attendanceValue >= 75) {
+      return { valid: false, error: `You selected "Below 75%" but entered ${attendanceValue}%. Attendance must be less than 75 for this option.` };
+    }
   } else if (inputMode === 'range') {
     if (
       typeof attendanceValue !== 'object' ||
@@ -58,6 +65,13 @@ function validateInput(body) {
     }
     if (attendanceValue.min < 0 || attendanceValue.max > 100 || attendanceValue.min > attendanceValue.max) {
       return { valid: false, error: '"attendanceValue" range must satisfy 0 ≤ min ≤ max ≤ 100.' };
+    }
+    // Cross-validate range against attendanceType
+    if (attendanceType === 'above' && attendanceValue.min < 75) {
+      return { valid: false, error: `You selected "Above 75%" but the range starts at ${attendanceValue.min}%. Range must be ≥ 75 for this option.` };
+    }
+    if (attendanceType === 'below' && attendanceValue.max >= 75) {
+      return { valid: false, error: `You selected "Below 75%" but the range goes up to ${attendanceValue.max}%. Range must be below 75 for this option.` };
     }
   }
 
