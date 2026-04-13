@@ -187,6 +187,13 @@ input[type="number"] {
   appearance: textfield;
 }
 
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: none !important;
+}
+
 
 ::-webkit-scrollbar {
   width: 6px;

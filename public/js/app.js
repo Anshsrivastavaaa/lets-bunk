@@ -16,7 +16,7 @@ function showScreen(screenId) {
   if (target) {
     target.classList.add('active');
     state.currentScreen = screenId;
-    // Scroll to top
+    sessionStorage.setItem('currentScreen', screenId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }
@@ -29,6 +29,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initToday();
   initDefaultDates();
   initMarquee();
+
+  // Restore last screen on reload
+  const saved = sessionStorage.getItem('currentScreen');
+  if (saved && $(`#screen-${saved}`)) {
+    showScreen(saved);
+  }
 });
 
 
