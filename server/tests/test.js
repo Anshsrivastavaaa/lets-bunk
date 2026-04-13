@@ -112,29 +112,31 @@ console.log('─'.repeat(50));
 }
 
 {
-  // Lab adjustment: equivalent > slotsConsumed → increase
+  // Lab: additive — lab equivalent is added on top of regular lectures
+  // 6 lectures/day + 1 lab (equivalent=2) on Wednesday = 6+2 = 8 on Wed
+  const dates = getWorkingDates('2026-01-05', '2026-01-09', [1, 2, 3, 4, 5], new Set());
+  const lab = { enabled: true, days: [3], slotsConsumed: 2, equivalent: 2 }; // Wednesday lab
+  const lectures = calculateLectures(dates, 6, lab);
+  // 4 non-lab days * 6 = 24, Wednesday = 6+2 = 8 → total = 32
+  assert(lectures === 32, 'Lab additive: 6 lec + 1 lab(eq=2) = 8 on lab day');
+}
+
+{
+  // Lab: additive with equivalent=3
   const dates = getWorkingDates('2026-01-05', '2026-01-09', [1, 2, 3, 4, 5], new Set());
   const lab = { enabled: true, days: [3], slotsConsumed: 2, equivalent: 3 }; // Wednesday lab
   const lectures = calculateLectures(dates, 5, lab);
-  // 5 days * 5 = 25, but Wednesday gets +1 (3-2) → 26
-  assert(lectures === 26, 'Lab equivalent > slotsConsumed increases lectures');
+  // 4 non-lab days * 5 = 20, Wednesday = 5+3 = 8 → total = 28
+  assert(lectures === 28, 'Lab additive: 5 lec + 1 lab(eq=3) = 8 on lab day');
 }
 
 {
-  // Lab adjustment: equivalent < slotsConsumed → decrease
+  // Lab: multiple lab days
   const dates = getWorkingDates('2026-01-05', '2026-01-09', [1, 2, 3, 4, 5], new Set());
-  const lab = { enabled: true, days: [3], slotsConsumed: 3, equivalent: 1 }; // Wednesday lab
+  const lab = { enabled: true, days: [2, 4], slotsConsumed: 2, equivalent: 2 }; // Tue & Thu labs
   const lectures = calculateLectures(dates, 5, lab);
-  // 5 days * 5 = 25, but Wednesday gets -2 (1-3) → 23
-  assert(lectures === 23, 'Lab equivalent < slotsConsumed decreases lectures');
-}
-
-{
-  // Lab adjustment: equivalent == slotsConsumed → no change
-  const dates = getWorkingDates('2026-01-05', '2026-01-09', [1, 2, 3, 4, 5], new Set());
-  const lab = { enabled: true, days: [3], slotsConsumed: 2, equivalent: 2 };
-  const lectures = calculateLectures(dates, 5, lab);
-  assert(lectures === 25, 'Lab equivalent == slotsConsumed → no change');
+  // 3 non-lab days * 5 = 15, Tue = 5+2 = 7, Thu = 5+2 = 7 → total = 29
+  assert(lectures === 29, 'Lab additive: 2 lab days each add equivalent');
 }
 
 // ─── CALCULATION LOGIC TESTS ───────────────────────────────────────────────────

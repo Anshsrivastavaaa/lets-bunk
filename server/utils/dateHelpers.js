@@ -58,6 +58,9 @@ function getWorkingDates(startStr, endStr, workingDays, holidaySet) {
  * Calculate the total lecture count over a set of working dates,
  * factoring in lab adjustments.
  *
+ * Labs are ADDITIVE — they add lecture equivalents on top of regular lectures.
+ * Example: 6 lectures/day + 1 lab (equivalent=2) = 8 total on lab days.
+ *
  * @param {{ date: Date, dayOfWeek: number }[]} workingDates
  * @param {number} lecturesPerDay
  * @param {{ enabled: boolean, days: number[], slotsConsumed: number, equivalent: number }} lab
@@ -71,10 +74,10 @@ function calculateLectures(workingDates, lecturesPerDay, lab) {
     let dayLectures = lecturesPerDay;
 
     if (lab.enabled && labDaySet.has(dayOfWeek)) {
-      // Lab replaces slotsConsumed regular lectures with equivalent weight
-      // Net change: equivalent - slotsConsumed
-      const adjustment = lab.equivalent - lab.slotsConsumed;
-      dayLectures += adjustment;
+      // Labs are additive: add the lab equivalent ON TOP of regular lectures
+      // slotsConsumed tracks how many time-slots the lab takes (for scheduling),
+      // but the lecture count increases by the full lab equivalent value.
+      dayLectures += lab.equivalent;
     }
 
     total += dayLectures;
