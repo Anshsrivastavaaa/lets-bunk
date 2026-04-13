@@ -28,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initStep2();
   initToday();
   initDefaultDates();
+  initMarquee();
 });
 
 
@@ -593,3 +594,28 @@ function resetForm() {
 
 // Make removeHoliday accessible globally for inline onclick
 window.removeHoliday = removeHoliday;
+
+function initMarquee() {
+  const header = document.querySelector('header');
+  const copies = document.querySelectorAll('.floating-text');
+  if (copies.length < 2) return;
+
+  const speed = 80;
+  let pos = 0;
+  let lastTime = performance.now();
+
+  function animate(now) {
+    const dt = (now - lastTime) / 1000;
+    lastTime = now;
+    const trackW = header.offsetWidth;
+
+    pos = (pos + speed * dt) % trackW;
+
+    copies[0].style.transform = `translateX(${pos}px) translateY(-50%)`;
+    copies[1].style.transform = `translateX(${pos - trackW}px) translateY(-50%)`;
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+}
