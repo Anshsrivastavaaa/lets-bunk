@@ -148,13 +148,6 @@ function calculateSingle(
     return calculateBelow(attended, totalLectures, remainingLectures, remainingWorkingDays, lecturesPerDay, currentAttendance, lecturesTillToday);
   }
 
-  // Even if user selected "above", verify they're actually on track.
-  // If attending all remaining lectures still can't reach 75%, or they currently need more lectures, route to "below".
-  const neededForTarget = Math.ceil(TARGET_PERCENT * totalLectures - attended);
-  if (neededForTarget > 0) {
-    return calculateBelow(attended, totalLectures, remainingLectures, remainingWorkingDays, lecturesPerDay, currentAttendance, lecturesTillToday);
-  }
-
   return calculateAbove(attended, totalLectures, remainingLectures, remainingWorkingDays, lecturesPerDay, currentAttendance, lecturesTillToday);
 }
 
