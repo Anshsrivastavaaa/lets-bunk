@@ -27,7 +27,6 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 app.use('/health', healthRouter);
 app.use('/calculate', calculateRouter);
 
-// SPA fallback — serve index.html for non-API, non-file routes
 app.use((req, res, next) => {
   if (req.path.startsWith('/api') || req.path.includes('.')) {
     return res.status(404).json({ status: 'error', message: 'Route not found.' });
