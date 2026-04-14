@@ -33,7 +33,7 @@ You want to tweak the math so it tells you it's okay to skip for a whole month? 
 
 1. Clone the repo:
    ```bash
-   git clone https://github.com/yourusername/lets-bunk.git
+   git clone https://github.com/Anshsrivastavaaa/lets-bunk.git
    ```
 2. Go into the folder:
    ```bash
