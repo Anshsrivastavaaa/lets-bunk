@@ -5,10 +5,8 @@ const state = {
   lastResult: null,
 };
 
-
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => document.querySelectorAll(sel);
-
 
 function showScreen(screenId) {
   $$('.screen').forEach((s) => s.classList.remove('active'));
@@ -21,7 +19,6 @@ function showScreen(screenId) {
   }
 }
 
-
 document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initStep1();
@@ -30,51 +27,40 @@ document.addEventListener('DOMContentLoaded', () => {
   initDefaultDates();
   initMarquee();
 
-  // Restore last screen on reload
   const saved = sessionStorage.getItem('currentScreen');
   if (saved && $(`#screen-${saved}`)) {
     showScreen(saved);
   }
 });
 
-
-
 function initNavigation() {
-  // Landing → Step 1
+
   $('#btn-start').addEventListener('click', () => showScreen('step1'));
 
-  // Step 1 → Landing
   $('#btn-back-to-landing').addEventListener('click', () => showScreen('landing'));
 
-  // Step 1 → Step 2
   $('#btn-to-step2').addEventListener('click', () => {
     if (validateStep1()) {
       showScreen('step2');
     }
   });
 
-  // Step 2 → Step 1
   $('#btn-back-to-step1').addEventListener('click', () => showScreen('step1'));
 
-  // Calculate button
   $('#btn-calculate').addEventListener('click', handleCalculate);
 
-  // Results → Recalculate (back to step 2)
   $('#btn-recalculate').addEventListener('click', () => showScreen('step2'));
 
-  // Results → New (back to landing)
   $('#btn-new-calc').addEventListener('click', () => {
     resetForm();
     showScreen('landing');
   });
 
-  // Logo → Landing
   $('#nav-logo').addEventListener('click', (e) => {
     e.preventDefault();
     showScreen('landing');
   });
 
-  // Error modal
   $('#error-modal-close').addEventListener('click', () => {
     $('#error-modal').classList.add('hidden');
   });
@@ -83,10 +69,8 @@ function initNavigation() {
   });
 }
 
-
-
 function initStep1() {
-  // Attendance type & input mode radio toggles
+
   $$('input[name="inputMode"]').forEach((radio) => {
     radio.addEventListener('change', updateAttendanceInput);
   });
@@ -94,7 +78,6 @@ function initStep1() {
     radio.addEventListener('change', updateAttendanceInput);
   });
 
-  // Stepper buttons for lecturesPerDay
   $$('.stepper-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const input = $(`#${btn.dataset.target}`);
@@ -104,13 +87,12 @@ function initStep1() {
       } else {
         input.value = Math.max(current - 1, parseInt(input.min) || 1);
       }
-      // Pulse animation
+
       input.classList.add('pulse-success');
       setTimeout(() => input.classList.remove('pulse-success'), 800);
     });
   });
 
-  // Initial state
   updateAttendanceInput();
 }
 
@@ -190,7 +172,7 @@ function validateStep1() {
 }
 
 function initStep2() {
-  // Working day toggles
+
   $('#working-days-selector').addEventListener('click', (e) => {
     const btn = e.target.closest('.day-btn');
     if (btn) {
@@ -198,7 +180,6 @@ function initStep2() {
     }
   });
 
-  // Lab toggle
   $('#labEnabled').addEventListener('change', (e) => {
     const config = $('#lab-config');
     if (e.target.checked) {
@@ -208,7 +189,6 @@ function initStep2() {
     }
   });
 
-  // Lab day toggles
   $('#lab-days-selector').addEventListener('click', (e) => {
     const btn = e.target.closest('.day-btn');
     if (btn) {
@@ -216,18 +196,15 @@ function initStep2() {
     }
   });
 
-  // Holiday management
   $('#btn-add-holiday').addEventListener('click', addHoliday);
   $('#holiday-input').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') addHoliday();
   });
 
-  // Lab info tooltip toggle
   $('#lab-info-btn').addEventListener('click', () => {
     $('#lab-info-tooltip').classList.toggle('hidden');
   });
 
-  // Load Indian public holidays
   $('#btn-load-indian-holidays').addEventListener('click', loadIndianHolidays);
 }
 
@@ -261,11 +238,11 @@ function loadIndianHolidays() {
   let skipped = 0;
 
   INDIAN_HOLIDAYS_2026.forEach((h) => {
-    // Only add if within semester range
+
     if (semStart && semEnd && (h.date < semStart || h.date > semEnd)) {
       return;
     }
-    // Skip duplicates
+
     if (state.holidays.includes(h.date)) {
       skipped++;
       return;
@@ -293,14 +270,13 @@ function initToday() {
 }
 
 function initDefaultDates() {
-  // Set smart defaults for semester dates
+
   const now = new Date();
   const year = now.getFullYear();
-  const month = now.getMonth(); // 0-indexed
+  const month = now.getMonth(); 
 
   let startDate, endDate;
 
-  // If Jan-Jun → spring semester, else fall semester
   if (month <= 5) {
     startDate = `${year}-01-15`;
     endDate = `${year}-05-30`;
@@ -319,7 +295,6 @@ function addHoliday() {
 
   if (!dateStr) return;
 
-  // Check duplicate
   if (state.holidays.includes(dateStr)) {
     showError('This date is already added as a holiday.');
     return;
@@ -369,13 +344,11 @@ function collectFormData() {
   const attendanceType = $('input[name="attendanceType"]:checked').value;
   const inputMode = $('input[name="inputMode"]:checked').value;
 
-  // Working days
   const workingDays = [];
   $$('#working-days-selector .day-btn.active').forEach((btn) => {
     workingDays.push(parseInt(btn.dataset.day));
   });
 
-  // Attendance value
   let attendanceValue;
   if (inputMode === 'exact') {
     attendanceValue = parseFloat($('#attendanceExact').value) || 0;
@@ -385,11 +358,9 @@ function collectFormData() {
     attendanceValue = { min, max };
   }
 
-  // Dates
   const semesterStart = $('#semesterStart').value;
   const semesterEnd = $('#semesterEnd').value;
 
-  // Lab config
   const labEnabled = $('#labEnabled').checked;
   const lab = { enabled: labEnabled };
   if (labEnabled) {
@@ -449,7 +420,6 @@ async function handleCalculate() {
   const btnIcon = $('#btn-calc-icon');
   const btnSpinner = $('#btn-calc-spinner');
 
-  // Loading state
   btnText.textContent = 'Calculating...';
   btnIcon.classList.add('hidden');
   btnSpinner.classList.remove('hidden');
@@ -476,7 +446,7 @@ async function handleCalculate() {
     console.error('API Error:', err);
     showError('Failed to connect to the server. Please ensure the backend is running.');
   } finally {
-    // Reset button
+
     btnText.textContent = 'Calculate Analysis';
     btnIcon.classList.remove('hidden');
     btnSpinner.classList.add('hidden');
@@ -488,20 +458,16 @@ function renderResults(result) {
   const bd = result.breakdown;
   const isBelow = result.resultType === 'below';
 
-  // Current attendance percentage
   const currentPct = bd.currentAttendance || 0;
 
-  // For impossible cases, show the best-case attendance in the circle
   const displayPct = (isBelow && !result.isPossible && bd.bestPossibleAttendance != null)
     ? bd.bestPossibleAttendance
     : currentPct;
 
-  // Animated circle progress
   const circumference = 552.92;
   const offset = circumference - (displayPct / 100) * circumference;
   const circle = $('#progress-circle');
 
-  // Set color based on status
   if (isBelow) {
     circle.classList.remove('text-primary', 'text-secondary');
     circle.classList.add('text-tertiary');
@@ -510,12 +476,10 @@ function renderResults(result) {
     circle.classList.add('text-secondary');
   }
 
-  // Trigger animation after a tiny delay
   setTimeout(() => {
     circle.style.strokeDashoffset = offset;
   }, 100);
 
-  // Percentage display — show best possible when impossible, current otherwise
   if (isBelow && !result.isPossible && bd.bestPossibleAttendance != null) {
     $('#result-percent').textContent = `${displayPct}%`;
     $('#result-circle-label').textContent = 'Best Case';
@@ -524,7 +488,6 @@ function renderResults(result) {
     $('#result-circle-label').textContent = 'Current';
   }
 
-  // Badge
   const badge = $('#result-badge');
   const badgeIcon = $('#result-badge-icon');
   const badgeText = $('#result-badge-text');
@@ -539,7 +502,6 @@ function renderResults(result) {
     badgeText.textContent = 'On Track';
   }
 
-  // Headline
   if (isBelow) {
     const needed = result.inputMode === 'range' ? result.lecturesNeeded.safe : result.lecturesNeeded;
     if (result.isPossible) {
@@ -557,10 +519,8 @@ function renderResults(result) {
     }
   }
 
-  // Description
   $('#result-description').textContent = result.message;
 
-  // Progress bar
   const progressSection = $('#result-progress-section');
   if (isBelow && result.isPossible) {
     const needed = result.inputMode === 'range' ? result.lecturesNeeded.safe : result.lecturesNeeded;
@@ -571,7 +531,7 @@ function renderResults(result) {
     $('#result-progress-bar').style.width = `${Math.max(5, 100 - Math.round((needed / remaining) * 100))}%`;
     $('#result-progress-bar').className = 'h-full rounded-full transition-all duration-1000 bg-gradient-to-r from-tertiary to-tertiary-container';
   } else if (isBelow && !result.isPossible) {
-    // Show how far from 75% the best-case still is
+
     const bestPct = bd.bestPossibleAttendance || 0;
     progressSection.classList.remove('hidden');
     $('#result-progress-label').textContent = 'BEST POSSIBLE vs TARGET';
@@ -591,7 +551,6 @@ function renderResults(result) {
     progressSection.classList.add('hidden');
   }
 
-  // Secondary card
   if (isBelow) {
     const needed = result.inputMode === 'range' ? result.lecturesNeeded.safe : result.lecturesNeeded;
     if (result.isPossible) {
@@ -622,11 +581,10 @@ function renderResults(result) {
     }
   }
 
-  // Breakdown stats
   $('#bd-total').textContent = bd.totalLectures;
   $('#bd-attended').textContent = bd.attendedLectures;
   $('#bd-remaining').textContent = bd.remainingLectures;
-  // Show best-case % for impossible scenarios, current % otherwise
+
   if (isBelow && !result.isPossible && bd.bestPossibleAttendance != null) {
     $('#bd-current').textContent = `${bd.bestPossibleAttendance}%`;
   } else {
@@ -645,7 +603,7 @@ function showSuccess(message) {
 }
 
 function resetForm() {
-  // Reset Step 1
+
   $('#collegeType').value = 'dy_patil';
   $('#lecturesPerDay').value = 5;
   $$('input[name="attendanceType"]')[0].checked = true;
@@ -653,7 +611,6 @@ function resetForm() {
   $('#attendanceExact').value = '';
   updateAttendanceInput();
 
-  // Reset Step 2
   $$('#working-days-selector .day-btn').forEach((btn) => {
     const day = parseInt(btn.dataset.day);
     if (day >= 1 && day <= 5) btn.classList.add('active');
@@ -669,13 +626,11 @@ function resetForm() {
   state.holidays = [];
   renderHolidays();
 
-  // Reset results
   state.lastResult = null;
   const circle = $('#progress-circle');
   circle.style.strokeDashoffset = 552.92;
 }
 
-// Make removeHoliday accessible globally for inline onclick
 window.removeHoliday = removeHoliday;
 
 function initMarquee() {

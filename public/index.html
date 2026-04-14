@@ -5,12 +5,10 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <title>Lets Bunk| College Attendance Calculator</title>
   <meta name="description" content="Know exactly how many lectures you can skip or need to attend to stay on track. Precise, academic-focused analytics for the modern student." />
-
-  <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <!-- Material Symbols -->
+
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
+
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script>
     tailwind.config = {
@@ -121,7 +119,6 @@
         </div>
       </div>
 
-      <!-- Bento Features -->
       <div class="bg-surface-container-low py-24 px-6">
         <div class="max-w-7xl mx-auto">
           <div class="mb-16">
@@ -154,7 +151,6 @@
 
     <section id="screen-step1" class="screen hidden">
       <div class="max-w-3xl mx-auto px-6 py-8">
-        <!-- Wizard Progress -->
         <div class="mb-12 animate-fadeIn">
           <div class="flex items-end justify-between mb-4">
             <div>
@@ -193,7 +189,6 @@
             </div>
           </div>
 
-          <!-- Lectures Per Day -->
           <div class="bg-surface-container-lowest rounded-xl p-8 card-shadow">
             <div class="flex items-start gap-4 mb-6">
               <div class="bg-primary-fixed w-12 h-12 rounded-lg flex items-center justify-center text-primary">
@@ -216,9 +211,7 @@
             </div>
           </div>
 
-          <!-- Attendance Type & Input Mode -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Attendance Type -->
             <div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col card-shadow">
               <h3 class="font-headline text-lg font-bold mb-2">Current Status</h3>
               <p class="text-on-surface-variant text-sm mb-6">Is your attendance above or below 75%?</p>
@@ -236,7 +229,6 @@
               </div>
             </div>
 
-            <!-- Input Mode -->
             <div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col card-shadow">
               <h3 class="font-headline text-lg font-bold mb-2">Input Method</h3>
               <p class="text-on-surface-variant text-sm mb-6">How would you like to provide your data?</p>
@@ -255,10 +247,8 @@
             </div>
           </div>
 
-          <!-- Attendance Value Input -->
           <div class="bg-surface-container-low rounded-xl p-8 border border-outline-variant/10 min-h-[200px] flex items-center justify-center card-shadow">
             <div class="max-w-md w-full text-center">
-              <!-- Exact Input -->
               <div id="exact-input-container">
                 <label class="block font-headline text-lg font-bold mb-4">Enter your attendance %</label>
                 <div class="flex items-center justify-center">
@@ -267,12 +257,10 @@
                   <span class="text-3xl font-headline font-bold text-on-surface-variant ml-2">%</span>
                 </div>
               </div>
-              <!-- Range Input -->
               <div id="range-input-container" class="hidden">
                 <label class="block font-headline text-lg font-bold mb-4">Select your attendance range</label>
                 <div class="relative group">
                   <select id="attendanceRange" class="w-full appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg py-4 px-5 text-on-surface focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all cursor-pointer font-medium">
-                    <!-- Populated dynamically -->
                   </select>
                   <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">
                     <span class="material-symbols-outlined">expand_more</span>
@@ -283,7 +271,6 @@
             </div>
           </div>
 
-          <!-- Navigation -->
           <div class="flex justify-between pt-4">
             <button id="btn-back-to-landing" class="px-8 py-4 bg-surface-container-high text-on-surface-variant rounded-lg font-bold flex items-center gap-2 hover:bg-surface-container-highest transition-all">
               <span class="material-symbols-outlined">arrow_back</span> Back
@@ -299,7 +286,6 @@
 
     <section id="screen-step2" class="screen hidden">
       <div class="max-w-5xl mx-auto px-6 py-8">
-        <!-- Progress -->
         <div class="mb-12 animate-fadeIn">
           <div class="flex items-center justify-between mb-4">
             <span class="text-xs font-bold text-primary tracking-widest uppercase font-label">Step 2 of 3: Schedule & Dates</span>
@@ -311,9 +297,7 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-slideUp">
-          <!-- Left Column -->
           <div class="lg:col-span-7 space-y-8">
-            <!-- Working Days -->
             <div class="bg-surface-container-lowest rounded-xl p-8 card-shadow">
               <h2 class="text-xl font-bold font-headline text-on-surface mb-2">Working Days</h2>
               <p class="text-on-surface-variant text-sm mb-6">Select which days you attend college.</p>
@@ -328,7 +312,6 @@
               </div>
             </div>
 
-            <!-- Academic Timeline -->
             <div class="bg-surface-container-lowest rounded-xl p-8 card-shadow">
               <h2 class="text-xl font-bold font-headline text-on-surface mb-6">Academic Timeline</h2>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -352,7 +335,6 @@
               </div>
             </div>
 
-            <!-- Lab Config -->
             <div class="bg-surface-container-lowest rounded-xl p-8 card-shadow">
               <div class="flex justify-between items-center mb-6">
                 <div class="flex items-center gap-2">
@@ -408,7 +390,6 @@
             </div>
           </div>
 
-          <!-- Right Column: Holidays -->
           <div class="lg:col-span-5 space-y-8">
             <div class="bg-surface-container-lowest rounded-xl p-8 sticky top-24 card-shadow">
               <div class="flex items-center justify-between mb-4">
@@ -419,7 +400,6 @@
                 Add dates for campus holidays, breaks, or cultural events. These will be excluded from the calculation.
               </p>
 
-              <!-- Add Holiday -->
               <div class="flex gap-2 mb-4">
                 <input id="holiday-input" type="date" class="flex-1 bg-surface-container-low border-none rounded-lg px-4 py-2.5 text-on-surface focus:ring-2 focus:ring-primary/20 outline-none text-sm" />
                 <button id="btn-add-holiday" class="px-4 py-2.5 bg-primary text-on-primary rounded-lg font-bold text-sm flex items-center gap-1 hover:opacity-90 transition-all">
@@ -427,7 +407,6 @@
                 </button>
               </div>
 
-              <!-- Holiday List -->
               <div id="holiday-list" class="space-y-2 max-h-[300px] overflow-y-auto pr-1">
                 <div class="text-center text-on-surface-variant text-sm py-8 italic">No holidays added yet</div>
               </div>
@@ -444,7 +423,6 @@
           </div>
         </div>
 
-        <!-- Navigation -->
         <div class="mt-12 flex items-center justify-between bg-surface-container-lowest p-6 rounded-2xl card-shadow">
           <button id="btn-back-to-step1" class="px-8 py-4 bg-secondary-fixed-dim text-on-secondary-fixed-variant rounded-lg font-bold flex items-center gap-2 hover:opacity-90 transition-all">
             <span class="material-symbols-outlined">arrow_back</span> Previous
@@ -462,20 +440,17 @@
 
     <section id="screen-results" class="screen hidden">
       <div class="max-w-7xl mx-auto px-6 py-8">
-        <!-- Header -->
         <header class="mb-12 animate-fadeIn">
           <h1 class="text-[1.75rem] font-extrabold font-headline text-on-surface mb-2 tracking-tight">Analysis Complete</h1>
           <p id="result-subtitle" class="text-on-surface-variant font-body">Here is your academic attendance forecast.</p>
         </header>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 animate-slideUp">
-          <!-- Hero Metric Card -->
           <div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-8 flex flex-col items-center md:items-start relative overflow-hidden card-shadow">
             <div class="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
               <span class="material-symbols-outlined text-[12rem]">analytics</span>
             </div>
             <div class="flex flex-col md:flex-row items-center gap-12 w-full">
-              <!-- Circular Progress -->
               <div class="relative w-48 h-48 flex items-center justify-center">
                 <svg class="w-full h-full transform -rotate-90">
                   <circle class="text-surface-container-highest" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="12"></circle>
@@ -486,7 +461,6 @@
                   <span id="result-circle-label" class="text-[0.75rem] font-bold text-on-surface-variant uppercase tracking-widest">Current</span>
                 </div>
               </div>
-              <!-- Impact Message -->
               <div class="flex-1 space-y-4">
                 <div id="result-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full">
                   <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;" id="result-badge-icon">info</span>
@@ -494,7 +468,6 @@
                 </div>
                 <h2 id="result-headline" class="text-3xl font-headline font-extrabold text-on-surface leading-tight"></h2>
                 <p id="result-description" class="text-on-surface-variant leading-relaxed"></p>
-                <!-- Progress Bar -->
                 <div class="pt-4 space-y-2" id="result-progress-section">
                   <div class="flex justify-between text-xs font-bold font-label text-on-surface-variant">
                     <span id="result-progress-label">PROGRESS</span>
@@ -508,7 +481,6 @@
             </div>
           </div>
 
-          <!-- Secondary Card -->
           <div class="md:col-span-4 bg-surface-container-low rounded-xl p-8 flex flex-col justify-between card-shadow">
             <div>
               <span id="result-secondary-label" class="text-[0.75rem] font-bold text-on-surface-variant uppercase tracking-widest block mb-4">Safe Buffer</span>
@@ -531,7 +503,6 @@
             </div>
           </div>
 
-          <!-- Detailed Breakdown -->
           <div class="md:col-span-12">
             <div class="bg-surface-container-lowest rounded-xl overflow-hidden card-shadow">
               <div class="px-8 py-6 border-b border-outline-variant/15">
@@ -559,7 +530,6 @@
           </div>
         </div>
 
-        <!-- CTA Section -->
         <div class="mt-12 flex flex-col sm:flex-row justify-center gap-4">
           <button id="btn-recalculate" class="px-8 py-4 primary-gradient text-on-primary rounded-lg font-bold flex items-center justify-center gap-3 card-shadow hover:opacity-90 active:scale-95 transition-all">
             <span class="material-symbols-outlined">refresh</span> Recalculate
@@ -596,7 +566,6 @@
     </div>
   </footer>
 
-  <!-- Application JS -->
   <script src="/js/app.js"></script>
 </body>
 </html>

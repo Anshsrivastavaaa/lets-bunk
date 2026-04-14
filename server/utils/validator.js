@@ -1,7 +1,4 @@
-/**
- * Validates the request body for POST /calculate.
- * Returns an object { valid: boolean, error?: string }.
- */
+
 function validateInput(body) {
   const {
     collegeType,
@@ -16,7 +13,6 @@ function validateInput(body) {
     holidays,
   } = body;
 
-  // Required fields
   if (!collegeType || !['dy_patil', 'other'].includes(collegeType)) {
     return { valid: false, error: 'Invalid or missing "collegeType". Must be "dy_patil" or "other".' };
   }
@@ -42,12 +38,11 @@ function validateInput(body) {
     return { valid: false, error: '"inputMode" must be "exact" or "range".' };
   }
 
-  // Attendance value validation
   if (inputMode === 'exact') {
     if (typeof attendanceValue !== 'number' || attendanceValue < 0 || attendanceValue > 100) {
       return { valid: false, error: '"attendanceValue" must be a number between 0 and 100 for exact mode.' };
     }
-    // Cross-validate: attendanceType must match the value
+
     if (attendanceType === 'above' && attendanceValue < 75) {
       return { valid: false, error: `You selected "Above 75%" but entered ${attendanceValue}%. Attendance must be ≥ 75 for this option.` };
     }
@@ -66,7 +61,7 @@ function validateInput(body) {
     if (attendanceValue.min < 0 || attendanceValue.max > 100 || attendanceValue.min > attendanceValue.max) {
       return { valid: false, error: '"attendanceValue" range must satisfy 0 ≤ min ≤ max ≤ 100.' };
     }
-    // Cross-validate range against attendanceType
+
     if (attendanceType === 'above' && attendanceValue.min < 75) {
       return { valid: false, error: `You selected "Above 75%" but the range starts at ${attendanceValue.min}%. Range must be ≥ 75 for this option.` };
     }
@@ -75,7 +70,6 @@ function validateInput(body) {
     }
   }
 
-  // Date validation
   const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
   if (!semesterStart || !dateRegex.test(semesterStart)) {
     return { valid: false, error: '"semesterStart" must be in YYYY-MM-DD format.' };
@@ -84,7 +78,6 @@ function validateInput(body) {
     return { valid: false, error: '"semesterEnd" must be in YYYY-MM-DD format.' };
   }
 
-  // Lab validation
   if (lab !== undefined && lab !== null) {
     if (typeof lab !== 'object') {
       return { valid: false, error: '"lab" must be an object.' };
@@ -110,7 +103,6 @@ function validateInput(body) {
     }
   }
 
-  // Holidays validation
   if (holidays !== undefined && holidays !== null) {
     if (!Array.isArray(holidays)) {
       return { valid: false, error: '"holidays" must be an array of date strings.' };
