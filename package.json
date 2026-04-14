@@ -1,7 +1,7 @@
 {
-  "name": "attendancepro-api",
+  "name": "lets-bunk-api",
   "version": "1.0.0",
-  "description": "AttendancePro - Backend API for College Attendance Calculator",
+  "description": "LET'S BUNK - Backend API for College Attendance Calculator",
   "main": "server/server.js",
   "scripts": {
     "start": "node server/server.js",

@@ -41,7 +41,7 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`\n  AttendancePro v1.0.0`);
+  console.log(`\n  LET'S BUNK v1.0.0`);
   console.log(`  Running on http://localhost:${PORT}`);
   console.log(`  POST /calculate  |  GET /health\n`);
 });
