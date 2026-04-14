@@ -8,7 +8,7 @@ const router = express.Router();
 router.get('/', (req, res) => {
   res.json({
     status: 'ok',
-    service: 'AttendancePro API',
+    service: "Let's Bunk API",
     version: '1.0.0',
     timestamp: new Date().toISOString(),
   });
