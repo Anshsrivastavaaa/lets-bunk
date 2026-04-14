@@ -221,6 +221,11 @@ function initStep2() {
   $('#holiday-input').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') addHoliday();
   });
+
+  // Lab info tooltip toggle
+  $('#lab-info-btn').addEventListener('click', () => {
+    $('#lab-info-tooltip').classList.toggle('hidden');
+  });
 }
 
 function initToday() {

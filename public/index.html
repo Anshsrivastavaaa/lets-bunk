@@ -104,14 +104,14 @@
       <div class="max-w-7xl mx-auto px-6 py-12 md:py-32 flex items-center justify-center min-h-[70vh]">
         <div class="max-w-3xl text-center space-y-8 flex flex-col items-center animate-fadeIn">
           <div class="inline-block px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold tracking-widest uppercase">
-            Academic Planner 2025
+            Academic Planner 2026
           </div>
           <h1 class="text-5xl md:text-7xl font-extrabold text-on-surface font-headline leading-[1.1] tracking-tight">
             Attendance <br />
             <span class="text-primary">Calculator</span>
           </h1>
           <p class="text-xl md:text-2xl text-on-surface-variant leading-relaxed max-w-2xl">
-            Know exactly how many lectures you can skip or need to attend to stay on track. Precise, academic-focused analytics for the modern student.
+            Know exactly how many lectures you can bunk or need to attend to stay on track and have funn 😉.  
           </p>
           <div class="pt-4 flex flex-col sm:flex-row gap-4">
             <button id="btn-start" class="primary-gradient text-on-primary px-10 py-5 rounded-xl font-bold text-lg flex items-center justify-center gap-2 shadow-xl shadow-primary/10 hover:scale-[0.98] active:scale-95 transition-all">
@@ -356,7 +356,19 @@
             <!-- Lab Config -->
             <div class="bg-surface-container-lowest rounded-xl p-8 card-shadow">
               <div class="flex justify-between items-center mb-6">
-                <h2 class="text-xl font-bold font-headline text-on-surface">Lab Sessions</h2>
+                <div class="flex items-center gap-2">
+                  <h2 class="text-xl font-bold font-headline text-on-surface">Lab Sessions</h2>
+                  <button id="lab-info-btn" type="button" class="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary/20 transition-colors" title="How labs are calculated">
+                    <span class="material-symbols-outlined" style="font-size: 16px;">info</span>
+                  </button>
+                </div>
+              </div>
+              <div id="lab-info-tooltip" class="hidden mb-4 p-4 bg-sky-50 border border-sky-200 rounded-lg text-sm text-sky-900 leading-relaxed">
+                <strong>How lab conversion works:</strong><br />
+                Labs are <em>added</em> to your daily lecture count using the values you set below.<br />
+                <strong>Slots Consumed</strong> = time slots the lab occupies in your schedule (not used in lecture count).<br />
+                <strong>Lecture Equivalent</strong> = number of lectures the lab counts as in attendance.<br />
+                <em>Example:</em> If you have 6 lectures/day and 1 lab (equivalent = 2), your total is <strong>6 + 2 = 8 lectures</strong> on lab days.
               </div>
               <div class="flex items-center gap-4 mb-6">
                 <label class="relative inline-flex items-center cursor-pointer">
