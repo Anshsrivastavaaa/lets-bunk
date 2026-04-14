@@ -226,6 +226,64 @@ function initStep2() {
   $('#lab-info-btn').addEventListener('click', () => {
     $('#lab-info-tooltip').classList.toggle('hidden');
   });
+
+  // Load Indian public holidays
+  $('#btn-load-indian-holidays').addEventListener('click', loadIndianHolidays);
+}
+
+const INDIAN_HOLIDAYS_2026 = [
+  { date: '2026-01-26', name: 'Republic Day' },
+  { date: '2026-03-10', name: 'Maha Shivaratri' },
+  { date: '2026-03-17', name: 'Holi' },
+  { date: '2026-03-21', name: 'Id-ul-Fitr (Eid)' },
+  { date: '2026-03-31', name: 'Mahavir Jayanti' },
+  { date: '2026-04-03', name: 'Good Friday' },
+  { date: '2026-04-14', name: 'Dr. Ambedkar Jayanti' },
+  { date: '2026-05-01', name: 'Buddha Purnima / May Day' },
+  { date: '2026-05-27', name: 'Id-ul-Zuha (Bakrid)' },
+  { date: '2026-06-26', name: 'Muharram' },
+  { date: '2026-08-15', name: 'Independence Day' },
+  { date: '2026-08-16', name: 'Janmashtami' },
+  { date: '2026-08-26', name: 'Milad-un-Nabi' },
+  { date: '2026-10-02', name: 'Gandhi Jayanti' },
+  { date: '2026-10-20', name: 'Dussehra' },
+  { date: '2026-11-08', name: 'Diwali' },
+  { date: '2026-11-09', name: 'Diwali (Day 2)' },
+  { date: '2026-11-24', name: 'Guru Nanak Jayanti' },
+  { date: '2026-12-25', name: 'Christmas' },
+];
+
+function loadIndianHolidays() {
+  const semStart = $('#semesterStart').value;
+  const semEnd = $('#semesterEnd').value;
+
+  let added = 0;
+  let skipped = 0;
+
+  INDIAN_HOLIDAYS_2026.forEach((h) => {
+    // Only add if within semester range
+    if (semStart && semEnd && (h.date < semStart || h.date > semEnd)) {
+      return;
+    }
+    // Skip duplicates
+    if (state.holidays.includes(h.date)) {
+      skipped++;
+      return;
+    }
+    state.holidays.push(h.date);
+    added++;
+  });
+
+  state.holidays.sort();
+  renderHolidays();
+
+  if (added > 0) {
+    showSuccess(`Added ${added} Indian public holiday${added > 1 ? 's' : ''} within your semester range.${skipped > 0 ? ` ${skipped} already existed.` : ''}`);
+  } else if (skipped > 0) {
+    showError('All Indian holidays are already added.');
+  } else {
+    showError('No Indian holidays fall within your semester date range.');
+  }
 }
 
 function initToday() {
@@ -577,6 +635,11 @@ function renderResults(result) {
 }
 
 function showError(message) {
+  $('#error-modal-message').textContent = message;
+  $('#error-modal').classList.remove('hidden');
+}
+
+function showSuccess(message) {
   $('#error-modal-message').textContent = message;
   $('#error-modal').classList.remove('hidden');
 }
