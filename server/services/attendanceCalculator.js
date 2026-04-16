@@ -195,11 +195,15 @@ function calculateAbove(attended, totalLectures, remainingLectures, remainingWor
     ? parseFloat((((attended + remainingLectures - bunkAllowed) / totalLectures) * 100).toFixed(2))
     : 0;
 
+  const bestPossibleAttendance = totalLectures > 0
+    ? parseFloat((((attended + remainingLectures) / totalLectures) * 100).toFixed(2))
+    : 0;
+
   let message;
   if (bunkAllowed === 0) {
     message = 'You are at the edge — no lectures can be safely skipped. Attend all remaining classes to maintain 75%.';
   } else {
-    message = `You can safely skip up to ${bunkAllowed} lecture(s) and still maintain 75% attendance. We recommend skipping no more than ${safeBuffer} for a comfortable buffer.`;
+    message = `If you continue your streak and attend all remaining lectures, your attendance will safely reach ${bestPossibleAttendance}%!`;
   }
 
   return {
@@ -221,6 +225,7 @@ function calculateAbove(attended, totalLectures, remainingLectures, remainingWor
       attendedLectures: attended,
       currentAttendance,
       projectedAfterMaxBunk: projectedAfterBunk,
+      bestPossibleAttendance,
       surplus: parseFloat((currentAttendance - TARGET_PERCENT * 100).toFixed(2)),
     },
   };
