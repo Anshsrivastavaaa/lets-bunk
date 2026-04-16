@@ -39,10 +39,12 @@ app.use((err, req, res, next) => {
   res.status(500).json({ status: 'error', message: 'Internal server error.' });
 });
 
-app.listen(PORT, () => {
-  console.log(`\n  LET'S BUNK v1.0.0`);
-  console.log(`  Running on http://localhost:${PORT}`);
-  console.log(`  POST /calculate  |  GET /health\n`);
-});
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => {
+    console.log(`\n  LET'S BUNK v1.0.0`);
+    console.log(`  Running on http://localhost:${PORT}`);
+    console.log(`  POST /calculate  |  GET /health\n`);
+  });
+}
 
 module.exports = app;
