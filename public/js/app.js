@@ -464,12 +464,8 @@ function renderResults(result) {
 
   const currentPct = bd.currentAttendance || 0;
 
-  const displayPct = (isBelow && !result.isPossible && bd.bestPossibleAttendance != null)
-    ? bd.bestPossibleAttendance
-    : currentPct;
-
   const circumference = 552.92;
-  const offset = circumference - (displayPct / 100) * circumference;
+  const offset = circumference - (currentPct / 100) * circumference;
   const circle = $('#progress-circle');
 
   if (isBelow) {
@@ -484,13 +480,8 @@ function renderResults(result) {
     circle.style.strokeDashoffset = offset;
   }, 100);
 
-  if (isBelow && !result.isPossible && bd.bestPossibleAttendance != null) {
-    $('#result-percent').textContent = `${displayPct}%`;
-    $('#result-circle-label').textContent = 'Best Case';
-  } else {
-    $('#result-percent').textContent = `${currentPct}%`;
-    $('#result-circle-label').textContent = 'Current';
-  }
+  $('#result-percent').textContent = `${currentPct}%`;
+  $('#result-circle-label').textContent = 'Current';
 
   const badge = $('#result-badge');
   const badgeIcon = $('#result-badge-icon');
