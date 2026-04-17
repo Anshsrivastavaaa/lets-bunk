@@ -20,8 +20,7 @@ function calculate(input) {
     holidays,
   } = input;
 
-  const now = new Date();
-  const today = formatDate(now);
+  const today = input.currentDate || formatDate(new Date());
 
   if (today < semesterStart) {
     return {

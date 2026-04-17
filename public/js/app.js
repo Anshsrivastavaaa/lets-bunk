@@ -265,8 +265,10 @@ function loadIndianHolidays() {
 
 function initToday() {
   const now = new Date();
-  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-  $('#today-text').textContent = now.toLocaleDateString('en-US', options) + ' (Today)';
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  $('#currentDate').value = `${y}-${m}-${d}`;
 }
 
 function initDefaultDates() {
@@ -360,6 +362,7 @@ function collectFormData() {
 
   const semesterStart = $('#semesterStart').value;
   const semesterEnd = $('#semesterEnd').value;
+  const currentDate = $('#currentDate').value;
 
   const labEnabled = $('#labEnabled').checked;
   const lab = { enabled: labEnabled };
@@ -381,6 +384,7 @@ function collectFormData() {
     attendanceValue,
     semesterStart,
     semesterEnd,
+    currentDate,
     lab,
     holidays: state.holidays,
   };
@@ -594,11 +598,19 @@ function renderResults(result) {
 
 function showError(message) {
   $('#error-modal-message').textContent = message;
+  $('#error-modal-title').textContent = 'Something went wrong';
+  $('#error-modal-icon').textContent = 'error';
+  $('#error-modal-icon-container').className = 'w-14 h-14 rounded-full bg-error-container flex items-center justify-center mx-auto mb-4 transition-colors';
+  $('#error-modal-icon').className = 'material-symbols-outlined text-on-error-container text-3xl transition-colors';
   $('#error-modal').classList.remove('hidden');
 }
 
 function showSuccess(message) {
   $('#error-modal-message').textContent = message;
+  $('#error-modal-title').textContent = 'Success';
+  $('#error-modal-icon').textContent = 'check_circle';
+  $('#error-modal-icon-container').className = 'w-14 h-14 rounded-full bg-secondary-container flex items-center justify-center mx-auto mb-4 transition-colors';
+  $('#error-modal-icon').className = 'material-symbols-outlined text-on-secondary-container text-3xl transition-colors';
   $('#error-modal').classList.remove('hidden');
 }
 
