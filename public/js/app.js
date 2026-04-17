@@ -589,11 +589,7 @@ function renderResults(result) {
   $('#bd-attended').textContent = bd.attendedLectures;
   $('#bd-remaining').textContent = bd.remainingLectures;
 
-  if (isBelow && !result.isPossible && bd.bestPossibleAttendance != null) {
-    $('#bd-current').textContent = `${bd.bestPossibleAttendance}%`;
-  } else {
-    $('#bd-current').textContent = `${currentPct}%`;
-  }
+  $('#bd-current').textContent = `${currentPct}%`;
 }
 
 function showError(message) {
