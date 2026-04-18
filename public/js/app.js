@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMarquee();
 
   const saved = sessionStorage.getItem('currentScreen');
-  if (saved && $(`#screen-${saved}`)) {
+  if (saved && saved !== 'results' && $(`#screen-${saved}`)) {
     showScreen(saved);
   }
 });
