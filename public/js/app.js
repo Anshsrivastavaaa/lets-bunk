@@ -419,8 +419,6 @@ function validateStep2() {
 async function handleCalculate() {
   if (!validateStep2()) return;
 
-  if (window.va) window.va('track', 'calculate_clicked');
-
   const data = collectFormData();
   const btnText = $('#btn-calc-text');
   const btnIcon = $('#btn-calc-icon');
@@ -448,8 +446,6 @@ async function handleCalculate() {
     state.lastResult = result;
     renderResults(result);
     showScreen('results');
-
-    if (window.va) window.va('track', 'result_generated');
   } catch (err) {
     console.error('API Error:', err);
     showError('Failed to connect to the server. Please ensure the backend is running.');

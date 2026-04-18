@@ -105,6 +105,7 @@ function calculate(input) {
       remainingWorkingDays,
       attendedLectures: safeResult.breakdown.attendedLectures,
       currentAttendance: safeResult.breakdown.currentAttendance,
+      bestPossibleAttendance: safeResult.breakdown.bestPossibleAttendance,
       attendanceRange: { min, max },
     },
   };
