@@ -519,7 +519,7 @@ function renderResults(result) {
     } else {
       const bestPct = bd.bestPossibleAttendance || 0;
       $('#result-headline').innerHTML = `Even after attending all lectures, you can only reach <span class="text-error">${bestPct}%</span> — below the 75% target.`;
-      const lowAttendanceMeme = new Audio('teri-gand-mari.mp3');
+      const lowAttendanceMeme = new Audio('sound1.mp3');
       lowAttendanceMeme.play();
     }
   } else {
