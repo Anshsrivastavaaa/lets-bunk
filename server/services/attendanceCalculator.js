@@ -156,7 +156,7 @@ function calculateBelow(attended, totalLectures, remainingLectures, remainingWor
   } else if (!isPossible) {
     message = `You only have ${remainingLectures} lecture(s) left, which will bring your attendance up to ${bestPossibleAttendance}%. Reaching 75% is not possible this semester.`;
   } else {
-    message = `That's approximately ${lecturesPerDayRequired} lecture(s) per working day. You have ${remainingLectures} lecture(s) remaining — attending all of them will take you to ${bestPossibleAttendance}%.`;
+    message = `That's approximately ${lecturesPerDayRequired} lecture(s) per working day. You have ${remainingLectures} lecture(s) remaining — <b> attending all of them will take you to ${bestPossibleAttendance}% .`;
   }
 
   return {

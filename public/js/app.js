@@ -531,7 +531,7 @@ function renderResults(result) {
     }
   }
 
-  $('#result-description').textContent = result.message;
+  $('#result-description').innerHTML = result.message;
 
   const progressSection = $('#result-progress-section');
   if (isBelow && result.isPossible) {
@@ -541,7 +541,7 @@ function renderResults(result) {
     $('#result-progress-label').textContent = 'FEASIBILITY';
     $('#result-progress-value').textContent = `${Math.max(0, 100 - Math.round((needed / remaining) * 100))}% BUFFER`;
     $('#result-progress-bar').style.width = `${Math.max(5, 100 - Math.round((needed / remaining) * 100))}%`;
-    $('#result-progress-bar').className = 'h-full rounded-full transition-all duration-1000 bg-gradient-to-r from-tertiary to-tertiary-container';
+    $('#result-progress-bar').className = 'h-full rounded-full transition-all duration-1000 bg-gradient-to-r from-secondary to-secondary-container';
   } else if (isBelow && !result.isPossible) {
 
     const bestPct = bd.bestPossibleAttendance || 0;
