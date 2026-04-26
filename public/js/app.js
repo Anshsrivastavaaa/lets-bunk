@@ -275,7 +275,7 @@ function initDefaultDates() {
 
   const now = new Date();
   const year = now.getFullYear();
-  const month = now.getMonth(); 
+  const month = now.getMonth();
 
   let startDate, endDate;
 
@@ -470,8 +470,14 @@ function renderResults(result) {
   const circle = $('#progress-circle');
 
   if (isBelow) {
-    circle.classList.remove('text-primary', 'text-secondary');
-    circle.classList.add('text-tertiary');
+    if (isBelow && bestPct > 75) {
+      circle.classList.remove('text-tertiary', 'text-primary');
+      circle.classList.add('text-secondary');
+    }
+    else {
+      circle.classList.remove('text-tertiary', 'text-primary');
+      circle.classList.add('text-tertiary');
+    }
   } else {
     circle.classList.remove('text-tertiary', 'text-primary');
     circle.classList.add('text-secondary');
@@ -489,9 +495,17 @@ function renderResults(result) {
   const badgeText = $('#result-badge-text');
 
   if (isBelow) {
-    badge.className = 'inline-flex items-center gap-2 px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full';
-    badgeIcon.textContent = 'warning';
-    badgeText.textContent = 'Below Target';
+    if (isBelow && bestPct > 75) {
+      badge.className = 'inline-flex items-center gap-2 px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full';
+      badgeIcon.textContent = 'warning';
+      badgeText.textContent = 'Below Target, But Achievable ';
+    }
+    else {
+
+      badge.className = 'inline-flex items-center gap-2 px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full';
+      badgeIcon.textContent = 'warning';
+      badgeText.textContent = 'Below Target';
+    }
   } else {
     badge.className = 'inline-flex items-center gap-2 px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full';
     badgeIcon.textContent = 'check_circle';
@@ -501,10 +515,12 @@ function renderResults(result) {
   if (isBelow) {
     const needed = result.inputMode === 'range' ? result.lecturesNeeded.safe : result.lecturesNeeded;
     if (result.isPossible) {
-      $('#result-headline').innerHTML = `You need to attend <span class="text-tertiary">${needed} more lecture(s)</span> to reach 75%.`;
+      $('#result-headline').innerHTML = `You need to attend <span class="text-secondary">${needed} more lecture(s)</span> to reach 75%.`;
     } else {
       const bestPct = bd.bestPossibleAttendance || 0;
       $('#result-headline').innerHTML = `Even after attending all lectures, you can only reach <span class="text-error">${bestPct}%</span> — below the 75% target.`;
+      const lowAttendanceMeme = new Audio('teri-gand-mari.mp3');
+      lowAttendanceMeme.play();
     }
   } else {
     const bunk = result.inputMode === 'range' ? result.bunkAllowed.safe : result.bunkAllowed;

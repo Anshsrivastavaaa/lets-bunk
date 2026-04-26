@@ -1,6 +1,6 @@
 {
   "name": "lets-bunk-api",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "LET'S BUNK - Backend API for College Attendance Calculator",
   "main": "server/server.js",
   "scripts": {
