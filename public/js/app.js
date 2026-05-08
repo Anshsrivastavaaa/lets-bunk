@@ -8,6 +8,8 @@ const state = {
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => document.querySelectorAll(sel);
 
+const isCalculationPage = window.location.pathname === '/calculation';
+
 function showScreen(screenId) {
   $$('.screen').forEach((s) => s.classList.remove('active'));
   const target = $(`#screen-${screenId}`);
@@ -21,51 +23,57 @@ function showScreen(screenId) {
 
 document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
-  initStep1();
-  initStep2();
-  initToday();
-  initDefaultDates();
+  if (isCalculationPage) {
+    initStep1();
+    initStep2();
+    initToday();
+    initDefaultDates();
+  }
   initMarquee();
 
-  const saved = sessionStorage.getItem('currentScreen');
-  if (saved && saved !== 'results' && $(`#screen-${saved}`)) {
-    showScreen(saved);
+  if (isCalculationPage) {
+    const saved = sessionStorage.getItem('currentScreen');
+    if (saved && saved !== 'results' && $(`#screen-${saved}`)) {
+      showScreen(saved);
+    }
   }
 });
 
 function initNavigation() {
 
-  $('#btn-start').addEventListener('click', () => showScreen('step1'));
+  if (isCalculationPage) {
+    $('#btn-to-step2').addEventListener('click', () => {
+      if (validateStep1()) {
+        showScreen('step2');
+      }
+    });
 
-  $('#btn-back-to-landing').addEventListener('click', () => showScreen('landing'));
+    $('#btn-back-to-step1').addEventListener('click', () => showScreen('step1'));
 
-  $('#btn-to-step2').addEventListener('click', () => {
-    if (validateStep1()) {
-      showScreen('step2');
-    }
-  });
+    $('#btn-calculate').addEventListener('click', handleCalculate);
 
-  $('#btn-back-to-step1').addEventListener('click', () => showScreen('step1'));
+    $('#btn-recalculate').addEventListener('click', () => showScreen('step2'));
 
-  $('#btn-calculate').addEventListener('click', handleCalculate);
+    $('#btn-new-calc').addEventListener('click', () => {
+      resetForm();
+      window.location.href = '/';
+    });
 
-  $('#btn-recalculate').addEventListener('click', () => showScreen('step2'));
-
-  $('#btn-new-calc').addEventListener('click', () => {
-    resetForm();
-    showScreen('landing');
-  });
+    $('#error-modal-close').addEventListener('click', () => {
+      $('#error-modal').classList.add('hidden');
+    });
+    $('#error-modal-backdrop').addEventListener('click', () => {
+      $('#error-modal').classList.add('hidden');
+    });
+  }
 
   $('#nav-logo').addEventListener('click', (e) => {
+    if (isCalculationPage) {
+      // Let the <a href="/"> navigate naturally
+      return;
+    }
     e.preventDefault();
     showScreen('landing');
-  });
-
-  $('#error-modal-close').addEventListener('click', () => {
-    $('#error-modal').classList.add('hidden');
-  });
-  $('#error-modal-backdrop').addEventListener('click', () => {
-    $('#error-modal').classList.add('hidden');
   });
 }
 
