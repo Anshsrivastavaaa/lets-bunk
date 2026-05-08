@@ -27,6 +27,10 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 app.use('/health', healthRouter);
 app.use('/calculate', calculateRouter);
 
+app.get('/calculation', (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'public', 'calculation.html'));
+});
+
 app.use((req, res, next) => {
   if (req.path.startsWith('/api') || req.path.includes('.')) {
     return res.status(404).json({ status: 'error', message: 'Route not found.' });
