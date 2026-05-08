@@ -36,6 +36,10 @@
       "dest": "/api/server.js"
     },
     {
+      "src": "/calculation",
+      "dest": "/public/calculation.html"
+    },
+    {
       "src": "/(.*)",
       "dest": "/public/$1"
     }
