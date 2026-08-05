@@ -26,7 +26,6 @@ console.log('─'.repeat(50));
 
 {
   const r = validateInput({
-    collegeType: 'dy_patil',
     lecturesPerDay: 5,
     workingDays: [1, 2, 3, 4, 5],
     attendanceType: 'above',
@@ -42,7 +41,6 @@ console.log('─'.repeat(50));
 
 {
   const r = validateInput({
-    collegeType: 'dy_patil',
     lecturesPerDay: 5,
     workingDays: [1, 2, 3, 4, 5],
     attendanceType: 'below',
@@ -58,7 +56,7 @@ console.log('─'.repeat(50));
 
 {
   const r = validateInput({
-    collegeType: 'invalid',
+
     lecturesPerDay: 5,
     workingDays: [1],
     attendanceType: 'above',
@@ -72,7 +70,7 @@ console.log('─'.repeat(50));
 
 {
   const r = validateInput({
-    collegeType: 'dy_patil',
+
     lecturesPerDay: 0,
     workingDays: [1],
     attendanceType: 'above',

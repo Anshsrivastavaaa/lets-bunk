@@ -1,7 +1,6 @@
 
 function validateInput(body) {
   const {
-    collegeType,
     lecturesPerDay,
     workingDays,
     attendanceType,
@@ -13,9 +12,6 @@ function validateInput(body) {
     holidays,
   } = body;
 
-  if (!collegeType || !['dy_patil', 'other'].includes(collegeType)) {
-    return { valid: false, error: 'Invalid or missing "collegeType". Must be "dy_patil" or "other".' };
-  }
 
   if (typeof lecturesPerDay !== 'number' || lecturesPerDay < 1 || !Number.isInteger(lecturesPerDay)) {
     return { valid: false, error: '"lecturesPerDay" must be a positive integer.' };

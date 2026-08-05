@@ -349,7 +349,6 @@ function renderHolidays() {
 }
 
 function collectFormData() {
-  const collegeType = $('#collegeType').value;
   const lecturesPerDay = parseInt($('#lecturesPerDay').value) || 5;
   const attendanceType = $('input[name="attendanceType"]:checked').value;
   const inputMode = $('input[name="inputMode"]:checked').value;
@@ -384,7 +383,6 @@ function collectFormData() {
   }
 
   return {
-    collegeType,
     lecturesPerDay,
     workingDays,
     attendanceType,
@@ -522,8 +520,10 @@ function renderResults(result) {
 
   if (isBelow) {
     const needed = result.inputMode === 'range' ? result.lecturesNeeded.safe : result.lecturesNeeded;
+    const daysNeeded = result.inputMode === 'range' ? result.daysNeeded.safe : result.daysNeeded;
     if (result.isPossible) {
-      $('#result-headline').innerHTML = `You need to attend <span class="text-secondary">${needed} more lecture(s)</span> to reach 75%.`;
+      const dayText = daysNeeded > 0 ? ` (~${daysNeeded} full day${daysNeeded !== 1 ? 's' : ''})` : '';
+      $('#result-headline').innerHTML = `You need to attend <span class="text-secondary">${needed} more lecture(s)${dayText}</span> to reach 75%.`;
     } else {
       const bestPct = bd.bestPossibleAttendance || 0;
       $('#result-headline').innerHTML = `Even after attending all lectures, you can only reach <span class="text-error">${bestPct}%</span> — below the 75% target.`;
@@ -532,8 +532,10 @@ function renderResults(result) {
     }
   } else {
     const bunk = result.inputMode === 'range' ? result.bunkAllowed.safe : result.bunkAllowed;
+    const daysBunk = result.inputMode === 'range' ? result.daysBunkAllowed.safe : result.daysBunkAllowed;
     if (bunk > 0) {
-      $('#result-headline').innerHTML = `You can safely skip <span class="text-secondary">${bunk} lecture(s)</span> and stay above 75%.`;
+      const dayText = daysBunk > 0 ? ` (~${daysBunk} full day${daysBunk !== 1 ? 's' : ''})` : '';
+      $('#result-headline').innerHTML = `You can safely skip <span class="text-secondary">${bunk} lecture(s)${dayText}</span> and stay above 75%.`;
     } else {
       $('#result-headline').innerHTML = `You're right at the edge — <span class="text-tertiary">no lectures can be skipped</span>.`;
     }
@@ -573,11 +575,13 @@ function renderResults(result) {
 
   if (isBelow) {
     const needed = result.inputMode === 'range' ? result.lecturesNeeded.safe : result.lecturesNeeded;
+    const daysNeeded = result.inputMode === 'range' ? result.daysNeeded.safe : result.daysNeeded;
     if (result.isPossible) {
       $('#result-secondary-label').textContent = 'Remaining Lectures';
       $('#result-secondary-value').textContent = bd.remainingLectures;
       const bestPct = bd.bestPossibleAttendance || 0;
-      $('#result-secondary-desc').textContent = `You need ${needed} out of these ${bd.remainingLectures} to hit 75%. Attending all would take you to ${bestPct}%.`;
+      const dayText = daysNeeded > 0 ? ` (≈${daysNeeded} day${daysNeeded !== 1 ? 's' : ''})` : '';
+      $('#result-secondary-desc').textContent = `You need ${needed}${dayText} out of these ${bd.remainingLectures} to hit 75%. Attending all would take you to ${bestPct}%.`;
       $('#result-pro-tip').textContent = 'Front-load your attendance early to build a safety net.';
     } else {
       const bestPct = bd.bestPossibleAttendance || 0;
@@ -590,10 +594,12 @@ function renderResults(result) {
   } else {
     const buffer = result.inputMode === 'range' ? result.safeBuffer.safe : result.safeBuffer;
     const bunk = result.inputMode === 'range' ? result.bunkAllowed.safe : result.bunkAllowed;
+    const daysBunk = result.inputMode === 'range' ? result.daysBunkAllowed.safe : result.daysBunkAllowed;
     $('#result-secondary-label').textContent = 'Safe Buffer';
     $('#result-secondary-value').textContent = buffer;
     if (bunk > 0) {
-      $('#result-secondary-desc').textContent = `Max skip: ${bunk}. We recommend no more than ${buffer} for a comfortable cushion.`;
+      const dayText = daysBunk > 0 ? ` (≈${daysBunk} full day${daysBunk !== 1 ? 's' : ''})` : '';
+      $('#result-secondary-desc').textContent = `Max skip: ${bunk} lectures${dayText}. We recommend no more than ${buffer} for a comfortable cushion.`;
       $('#result-pro-tip').textContent = 'Spread your skips evenly rather than bunching them together.';
     } else {
       $('#result-secondary-desc').textContent = 'You cannot afford to miss any lectures right now.';
@@ -628,7 +634,7 @@ function showSuccess(message) {
 
 function resetForm() {
 
-  $('#collegeType').value = 'dy_patil';
+ 
   $('#lecturesPerDay').value = 5;
   $$('input[name="attendanceType"]')[0].checked = true;
   $$('input[name="inputMode"]')[0].checked = true;
