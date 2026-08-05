@@ -44,6 +44,22 @@
       "dest": "/public/results.html"
     },
     {
+      "src": "/guide/75-percent-attendance-rule",
+      "dest": "/public/guide/75-percent-attendance-rule.html"
+    },
+    {
+      "src": "/guide/how-many-classes-can-i-miss",
+      "dest": "/public/guide/how-many-classes-can-i-miss.html"
+    },
+    {
+      "src": "/guide/attendance-percentage-formula",
+      "dest": "/public/guide/attendance-percentage-formula.html"
+    },
+    {
+      "src": "/guide/what-happens-if-attendance-is-below-75",
+      "dest": "/public/guide/what-happens-if-attendance-is-below-75.html"
+    },
+    {
       "src": "/(.*)",
       "dest": "/public/$1"
     }

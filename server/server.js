@@ -35,6 +35,22 @@ app.get('/results', (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'public', 'results.html'));
 });
 
+app.get('/guide/75-percent-attendance-rule', (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'public', 'guide', '75-percent-attendance-rule.html'));
+});
+
+app.get('/guide/how-many-classes-can-i-miss', (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'public', 'guide', 'how-many-classes-can-i-miss.html'));
+});
+
+app.get('/guide/attendance-percentage-formula', (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'public', 'guide', 'attendance-percentage-formula.html'));
+});
+
+app.get('/guide/what-happens-if-attendance-is-below-75', (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'public', 'guide', 'what-happens-if-attendance-is-below-75.html'));
+});
+
 app.use((req, res, next) => {
   if (req.path.startsWith('/api') || req.path.includes('.')) {
     return res.status(404).json({ status: 'error', message: 'Route not found.' });
