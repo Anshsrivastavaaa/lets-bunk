@@ -31,6 +31,10 @@ app.get('/calculation', (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'public', 'calculation.html'));
 });
 
+app.get('/results', (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'public', 'results.html'));
+});
+
 app.use((req, res, next) => {
   if (req.path.startsWith('/api') || req.path.includes('.')) {
     return res.status(404).json({ status: 'error', message: 'Route not found.' });

@@ -9,6 +9,7 @@ const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => document.querySelectorAll(sel);
 
 const isCalculationPage = window.location.pathname === '/calculation';
+const isResultsPage = window.location.pathname === '/results';
 
 function showScreen(screenId) {
   $$('.screen').forEach((s) => s.classList.remove('active'));
@@ -37,6 +38,19 @@ document.addEventListener('DOMContentLoaded', () => {
       showScreen(saved);
     }
   }
+
+  // ── Results page: load result from sessionStorage and render ──
+  if (isResultsPage) {
+    const savedResult = sessionStorage.getItem('calculationResult');
+    if (savedResult) {
+      const result = JSON.parse(savedResult);
+      state.lastResult = result;
+      renderResults(result);
+    } else {
+      // No result data — redirect back to calculation page
+      window.location.href = '/calculation';
+    }
+  }
 });
 
 function initNavigation() {
@@ -52,10 +66,22 @@ function initNavigation() {
 
     $('#btn-calculate').addEventListener('click', handleCalculate);
 
-    $('#btn-recalculate').addEventListener('click', () => showScreen('step2'));
+    $('#error-modal-close').addEventListener('click', () => {
+      $('#error-modal').classList.add('hidden');
+    });
+    $('#error-modal-backdrop').addEventListener('click', () => {
+      $('#error-modal').classList.add('hidden');
+    });
+  }
+
+  // ── Results page navigation ──
+  if (isResultsPage) {
+    $('#btn-recalculate').addEventListener('click', () => {
+      window.location.href = '/calculation';
+    });
 
     $('#btn-new-calc').addEventListener('click', () => {
-      resetForm();
+      sessionStorage.removeItem('calculationResult');
       window.location.href = '/';
     });
 
@@ -449,9 +475,11 @@ async function handleCalculate() {
       return;
     }
 
+    // Store result in sessionStorage and redirect to results page
     state.lastResult = result;
-    renderResults(result);
-    showScreen('results');
+    sessionStorage.setItem('calculationResult', JSON.stringify(result));
+    window.location.href = '/results';
+    return; // Don't execute the finally block's button reset — we're navigating away
   } catch (err) {
     console.error('API Error:', err);
     showError('Failed to connect to the server. Please ensure the backend is running.');
@@ -657,8 +685,7 @@ function resetForm() {
   renderHolidays();
 
   state.lastResult = null;
-  const circle = $('#progress-circle');
-  circle.style.strokeDashoffset = 552.92;
+  sessionStorage.removeItem('calculationResult');
 }
 
 window.removeHoliday = removeHoliday;

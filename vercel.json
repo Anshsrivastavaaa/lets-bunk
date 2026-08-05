@@ -40,6 +40,10 @@
       "dest": "/public/calculation.html"
     },
     {
+      "src": "/results",
+      "dest": "/public/results.html"
+    },
+    {
       "src": "/(.*)",
       "dest": "/public/$1"
     }
