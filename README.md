@@ -2,7 +2,7 @@
 
 > *"Because college isn't just about lectures, but we still need that 75%!"*
 
-**Let's Bunk**  is the ultimate, hyper-accurate attendance calculator built for modern students who want to know **exactly** how many lectures they can skip to hang out, sleep in, or play video games—without failing the semester. 😉
+**Let's Bunk** is the ultimate and accurate attendance calculator built for modern students who want to know **exactly** how many lectures they can skip to hang out, sleep in, or play video games without failing the semester. 😉
 
 ---
 
