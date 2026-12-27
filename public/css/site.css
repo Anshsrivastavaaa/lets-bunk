@@ -300,3 +300,23 @@ details p { padding: 0 22px 22px 0; }
 @media (max-width: 420px) {
   .nav-cta { display: none; }
 }
+@media (max-height: 610px) and (max-width: 590px) {
+  .hero-copy { padding-block: 113px 78px; }
+  .hero h1 { font-size: min(16.5vw, 56px); }
+  .hero-copy p { font-size: 15px; margin-block: 20px 16px; }
+  .sky img { object-position: 50% 30%; }
+  .explore, #motion { bottom: 12px; }
+}
+@media (max-height: 540px) and (min-width: 520px) {
+  .hero-copy { padding-block: 80px 24px; }
+  .hero h1 { font-size: clamp(26px, 4.7vw, 54px); }
+  .hero h1 br { display: none; }
+  .hero-copy p { font-size: 15px; margin-block: 12px; max-width: 22em; }
+  #btn-start { min-height: 46px; font-size: 15px; padding: 12px 18px; }
+  .nav-group { min-height: 48px; }
+  .brand { font-size: 20px; }
+  .nav-cta { font-size: 14px; padding: 12px 16px; }
+  .explore, #motion { bottom: 10px; }
+  .explore { font-size: 0; width: 44px; }
+  .explore .icon { width: 20px; height: 20px; }
+}
