@@ -227,3 +227,8 @@ footer a { display: flex; align-items: center; gap: 8px; }
 }
 #btn-start:hover { background-color: #090b17; }
 #btn-start:hover .icon { transform: translateX(4px); }
+.explore, #motion { position: absolute; bottom: clamp(18px, 2vw, 34px); height: 44px; }
+.explore { left: var(--inset); display: flex; align-items: center; gap: 10px; font-size: 14px; }
+#motion { right: var(--inset); width: 44px; }
+#motion svg { width: 17px; stroke-width: 3; }
+.sky.moving ~ #motion path:last-child, .sky:not(.moving) ~ #motion path:first-child { display: none; }
