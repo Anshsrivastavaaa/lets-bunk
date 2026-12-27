@@ -536,25 +536,29 @@ function renderResults(result) {
     const daysNeeded = result.inputMode === 'range' ? result.daysNeeded.safe : result.daysNeeded;
     if (result.isPossible) {
       const dayText = daysNeeded > 0 ? ` (~${daysNeeded} full day${daysNeeded !== 1 ? 's' : ''})` : '';
-      $('#result-headline').innerHTML = `You need to attend <span class="text-secondary">${needed} more lecture(s)${dayText}</span> to reach 75%.`;
+      $('#result-headline').innerHTML = `You need to attend <span class="text-secondary">${needed} more lecture${needed === 1 ? '' : 's'}${dayText}</span> to reach 75%.`;
     } else {
       const bestPct = bd.bestPossibleAttendance || 0;
       $('#result-headline').innerHTML = `Even after attending all lectures, you can only reach <span class="text-error">${bestPct}%</span> — below the 75% target.`;
       const lowAttendanceMeme = new Audio('sound1.mp3');
-      lowAttendanceMeme.play();
+      lowAttendanceMeme.play().catch(() => {}); // Browsers may block autoplay.
     }
   } else {
     const bunk = result.inputMode === 'range' ? result.bunkAllowed.safe : result.bunkAllowed;
     const daysBunk = result.inputMode === 'range' ? result.daysBunkAllowed.safe : result.daysBunkAllowed;
     if (bunk > 0) {
       const dayText = daysBunk > 0 ? ` (~${daysBunk} full day${daysBunk !== 1 ? 's' : ''})` : '';
-      $('#result-headline').innerHTML = `You can safely skip <span class="text-secondary">${bunk} lecture(s)${dayText}</span> and stay above 75%.`;
+      $('#result-headline').innerHTML = `You can safely skip <span class="text-secondary">${bunk} lecture${bunk === 1 ? '' : 's'}${dayText}</span> and stay above 75%.`;
     } else {
       $('#result-headline').innerHTML = `You're right at the edge — <span class="text-tertiary">no lectures can be skipped</span>.`;
     }
   }
 
-  $('#result-description').innerHTML = result.message;
+  // The API includes a bold tag in one message. Keep the summary plain text.
+  $('#result-description').textContent = result.message
+    .replace(/<\/?b> */g, '')
+    .replace(/(\d+) lecture\(s\)/g, (_, count) => `${count} lecture${count === "1" ? "" : "s"}`)
+    .replace(' .', '.');
 
   const progressSection = $('#result-progress-section');
   if (isBelow && result.isPossible) {
