@@ -338,10 +338,10 @@ function renderHolidays() {
   const container = $('#holiday-list');
   const count = state.holidays.length;
 
-  $('#holiday-count').textContent = `${count} Marked`;
+  $('#holiday-count').textContent = `${count} marked`;
 
   if (count === 0) {
-    container.innerHTML = '<div class="text-center text-on-surface-variant text-sm py-8 italic">No holidays added yet</div>';
+    container.innerHTML = '';
     return;
   }
 
@@ -352,9 +352,7 @@ function renderHolidays() {
       return `
         <div class="holiday-chip">
           <span>${formatted}</span>
-          <button onclick="removeHoliday('${dateStr}')" title="Remove">
-            <span class="material-symbols-outlined text-sm">close</span>
-          </button>
+          <button onclick="removeHoliday('${dateStr}')" aria-label="Remove ${formatted}">×</button>
         </div>
       `;
     })
