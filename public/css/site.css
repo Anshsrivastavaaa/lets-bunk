@@ -496,3 +496,14 @@ dialog button { width: 100%; }
 .example:not(.examples > .example), .formula { margin-block: 16px; }
 .formula, .guide-bottom { text-align: center; background: #ffd2a312; color: #ffdfbc; }
 .guide-bottom .pill { margin-top: 18px; }
+
+@media (max-width: 940px) {
+  main.wrap { width: min(92%, 640px); padding-block: 44px 68px; }
+  .screen.active, .forecast { grid-template-columns: minmax(0,1fr); gap: 32px; }
+  .intro h1 { font-size: clamp(40px, 8vw, 60px); margin-bottom: 16px; }
+  .intro h1 em { display: inline; }
+  .intro p:not(.eyebrow, #result-badge) { max-width: none; }
+  .intro .progress { max-width: none; margin-top: 22px; }
+  .eyebrow { margin-bottom: 10px; }
+  .overview .gauge { width: 166px; }
+}
