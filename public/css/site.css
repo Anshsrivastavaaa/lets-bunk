@@ -424,3 +424,10 @@ input[type=radio], input[type=checkbox] { margin: 0; width: 17px; height: 17px; 
 .percentage { position: relative; }
 #attendanceExact { padding-right: 45px; }
 .percentage span { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); }
+.week { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: clamp(5px,.5vw,10px); }
+.day-btn { border: 1px solid var(--line); font-size: 15px; font-weight: 550; min-height: 44px; border-radius: 12px; }
+.day-btn:hover, .options label:hover { border-color: var(--accent); }
+.ruled, .share { border-top: 1px solid var(--line); padding-top: 18px; }
+#lab-info-btn { display: grid; place-items: center; font-size: 17px; }
+#lab-config, #lab-config .pair { margin-top: 18px; }
+#lab-info-tooltip, #holiday-count, .holiday-chip { color: var(--muted); font-size: 14px; }
