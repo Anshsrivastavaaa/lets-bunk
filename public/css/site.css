@@ -159,3 +159,13 @@ footer a { display: flex; align-items: center; gap: 8px; }
   border-radius: clamp(18px, 1.9vw, 36px);
 }
 .landing:has(.notice[hidden]) { --notice-height: 0px; }
+.sky, .sky::after, .sky img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sky { z-index: -1; }
+.sky img { object-fit: cover; animation: drift 22s ease-in-out infinite alternate paused; }
+.sky.moving img { animation-play-state: running; }
+.sky::after {
+  content: "";
+  background: radial-gradient(ellipse 45% 42% at 50% 60%, #07102077, transparent),
+              linear-gradient(#03091c30, transparent 35%, transparent 69%, #04081191);
+}
+@keyframes drift { to { transform: scale(1.065); } }
