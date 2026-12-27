@@ -360,3 +360,13 @@ main.wrap { padding-block: clamp(56px, 6vw, 110px) 100px; min-height: 80svh; }
 }
 .intro h1 em { display: block; font-size: 1.1em; }
 .intro p:not(.eyebrow, #result-badge) { font-size: clamp(17px,1.4vw,22px); color: #d9d9e1; max-width: 430px; }
+.progress { overflow: hidden; height: 5px; border-radius: 10px; background: #ffffff26; }
+.progress span { display: block; height: 100%; background: linear-gradient(100deg, #ffac80, #fff1cc); border-radius: inherit; }
+.intro .progress { margin-top: 32px; max-width: 310px; }
+.panel, dialog, .example, .formula, .guide-banner, .guide-bottom {
+  background: #13141ac9;
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  backdrop-filter: blur(26px);
+  padding: clamp(24px, 3vw, 44px);
+}
