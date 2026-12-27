@@ -507,3 +507,21 @@ dialog button { width: 100%; }
   .eyebrow { margin-bottom: 10px; }
   .overview .gauge { width: 166px; }
 }
+@media (max-width: 600px) {
+  .fields { gap: 21px; }
+  .panel { border-radius: 22px; padding: 23px clamp(14px, 4.5vw, 24px); }
+  .intro { padding-inline: 6px; }
+  .intro p:not(.eyebrow, #result-badge) { font-size: 16px; }
+  .pair { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .options { gap: 8px; }
+  .options label { font-size: 14px; gap: 6px; }
+  .week { gap: 4px; }
+  .day-btn { border-radius: 10px; font-size: 14px; }
+  .actions { gap: 8px; }
+  .actions .pill { padding: 14px 16px; gap: 10px; }
+  #btn-add-holiday { padding-inline: 13px; }
+  .overview { flex-direction: column; text-align: center; gap: 22px; }
+  .guide article { font-size: 16px; margin-block: 44px; }
+  .examples { grid-template-columns: minmax(0,1fr); }
+  .example, .formula, .guide-banner, .guide-bottom { padding: 20px; }
+}
