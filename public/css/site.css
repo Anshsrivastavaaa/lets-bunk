@@ -66,3 +66,16 @@ h1 em, h2 em { font: italic 400 1.14em/.9 "Instrument Serif", serif; letter-spac
 }
 .pill .icon { transition: transform .25s; }
 .pill:active { transform: scale(.97); }
+.glass {
+  background-color: #0c0e194f;
+  color: #fff;
+  backdrop-filter: blur(18px);
+  border-color: #ffffff47;
+  box-shadow: inset 0 1px 1px #ffffff12;
+}
+@media (hover:hover) {
+  .pill:hover { background-color: var(--accent); }
+  .pill:hover .icon { transform: translateX(2px); }
+  .pill.glass:hover, button.glass:hover { background-color: #202535ed; }
+  #site-links a:hover, footer a:hover { color: var(--accent); }
+}
