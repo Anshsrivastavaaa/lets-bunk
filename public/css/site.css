@@ -329,3 +329,16 @@ details p { padding: 0 22px 22px 0; }
 @media (max-width: 420px) {
   .mobile-link { display: block; }
 }
+
+/* Attendance planner */
+.planner::before, .results::before, .guide::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: max(100svh, 850px);
+  z-index: -1;
+  background:
+    linear-gradient(#09090b 10%, #09090bec 40%, #080912aa 73%, #09090b 100%),
+    url("/assets/sky.webp") center / cover;
+}
+.planner, .results, .guide { isolation: isolate; }
