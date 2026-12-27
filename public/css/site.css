@@ -216,3 +216,14 @@ footer a { display: flex; align-items: center; gap: 8px; }
   text-shadow: 0 2px 8px #09081899;
   text-wrap: balance;
 }
+#btn-start {
+  min-height: 58px;
+  background-color: #090b17c4;
+  gap: 22px;
+  padding: 15px 25px;
+  font-weight: 550;
+  font-size: 17px;
+  box-shadow: 0 6px 22px #0c10152b, inset 0 1px 1px #ffffff20;
+}
+#btn-start:hover { background-color: #090b17; }
+#btn-start:hover .icon { transform: translateX(4px); }
