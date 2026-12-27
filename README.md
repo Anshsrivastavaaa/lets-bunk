@@ -1,53 +1,54 @@
-# 🎈 LET'S BUNK! 🎓
+# Bunk Karo
 
-> *"Because college isn't just about lectures, but we still need that 75%!"*
+Your college portal says **80% attendance**. Can you take Friday off?
 
-**Let's Bunk** is the ultimate and accurate attendance calculator built for modern students who want to know **exactly** how many lectures they can skip to hang out, sleep in, or play video games without failing the semester. 😉
+Bunk Karo uses your timetable to work out how many lectures you can miss and still finish the semester at 75%. If you’re already below 75%, it shows how many classes you need to attend and whether there’s still time to catch up.
 
----
+**[Open the calculator](https://letsbunk.me/calculation)** · [The 75% rule](https://letsbunk.me/guide/75-percent-attendance-rule) · [Run locally](#run-locally)
 
-## 🚀 Why Let's Bunk?
+[![Bunk Karo homepage with a paper plane flying over the mountains at sunset and the question “Can I bunk today?”](docs/bunk-karo.jpg)](https://letsbunk.me/)
 
-Standard college portals just tell you your current percentage. They don't tell you the most important metric of all: **The Skip Allowance**. 
+## So, about Friday
 
-We built **Let's Bunk** to solve the complex math of academic schedules:
-- **Skip Allowance:** Tells you exactly how many upcoming lectures you can safely ignore.
-- **Lab Sessions:** Correctly converts lab slots into lecture equivalents (so 1 lab = 2 lectures and you don't get punished by bad math).
-- **Holiday Integration:** One-click load for Indian Public Holidays 🇮🇳 so your skips are calculated against *actual* working days.
-- **Impossible Targets:** If it's mathematically impossible for you to hit 75%, we'll give it to you straight (no false hope here).
+It’s Thursday evening. You’ve attended **40 of 50** lectures. There are another 50 on the timetable, including five tomorrow.
 
-## 🛠 Features
+**If the cutoff is at the end of the semester, yes.** You need 35 more lectures to reach 75 out of 100. That gives you 15 to miss, including Friday’s five.
 
-- **Exact & Range Modes:** Don't perfectly know your attendance? Enter an approximate range (like 70-75%) and we'll calculate everything based on the safest worst-case scenario.
-- **Dynamic Date Math:** Factors in weekends and your exact semester start/end dates.
-- **Lightning Fast UI:** Built with massive typography, smooth animations, and a sexy modern design.
+**If the cutoff is this Friday, go to at least two classes.** Skip all five and you’ll be at 40 out of 55 (72.7%). Attend two and you’ll be at 42 out of 55 (76.4%).
 
-## 💻 Tech Stack
+Bunk Karo calculates the **end-of-semester** result. Here’s what it looks like at three different starting percentages.
 
-- **Frontend:** Vanilla JS, Tailwind CSS, HTML5. (Keeping it lightweight and ridiculously fast).
-- **Backend:** Node.js, Express.js. (Robust math engine handling the complex schedule logic).
+| Attendance today | Out of 50 lectures left |
+| --- | --- |
+| **80%** · 40 attended | You can miss up to **15**. |
+| **68%** · 34 attended | Attend at least **41** to reach 75%. |
+| **46%** · 23 attended | Even with all 50, you’ll finish at **73%**. |
 
-## 🏃‍♂️ How to Run Locally
+## Getting the count right
 
-You want to tweak the math so it tells you it's okay to skip for a whole month? Be my guest!
+- **Dates.** The calculator counts all lectures through the current date. If your portal last updated on Thursday, use Thursday as the current date.
+- **Timetable.** Pick your usual class days and add holidays. Enter regular lectures separately from labs. Six lectures and a lab worth two count as eight that day.
+- **Attendance.** Enter the percentage from your portal or pick a range. The lower end gives the more cautious estimate.
 
-1. Clone the repo:
-   ```bash
-   git clone https://github.com/Anshsrivastavaaa/lets-bunk.git
-   ```
-2. Go into the folder:
-   ```bash
-   cd lets-bunk
-   ```
-3. Install dependencies:
-   ```bash
-   npm install
-   ```
-4. Start the app:
-   ```bash
-   npm run dev
-   ```
-5. Open up `http://localhost:3000` and start calculating your freedom!
+If your college applies the cutoff per subject, check each subject separately. An overall 75% can hide a shortage in one course.
 
----
-*Disclaimer: We aren't responsible for you failing your classes. The math works, but your professors might still hate you. Use at your own risk! ✌️*
+## Run locally
+
+You’ll need Node.js and npm. Tested with Node.js 24.
+
+```sh
+git clone https://github.com/Anshsrivastavaaa/lets-bunk.git
+cd lets-bunk
+npm ci
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000). Express serves the site and the API together. No database or API keys are required.
+
+Run `npm test` to check the input validation, calendar logic and attendance calculations.
+
+### Follow a calculation through the code
+
+1. The [form](public/calculation.html) collects your schedule. [Browser JavaScript](public/js/app.js) sends it to [`POST /calculate`](server/routes/calculate.js).
+2. The [calendar helpers](server/utils/dateHelpers.js) count lectures held and remaining, including labs and excluding holidays.
+3. The [attendance calculator](server/services/attendanceCalculator.js) works out the numbers shown on the [results page](public/results.html).
