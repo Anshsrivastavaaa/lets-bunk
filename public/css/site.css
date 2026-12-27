@@ -382,3 +382,23 @@ fieldset, legend { padding: 0; border: none; min-width: 0; }
 .actions { flex-wrap: wrap; }
 .actions .pill { flex: 1 1 auto; min-height: 52px; }
 .actions .pill.glass { flex-grow: .28; }
+input:not([type=radio],[type=checkbox]), select, .options label, .stepper {
+  background: #0c0d1399;
+  border: 1px solid #ffffff38;
+  border-radius: 13px;
+}
+input:not([type=radio],[type=checkbox]), select {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  max-width: 100%;
+  margin-top: 10px;
+  font-size: 16px;
+  padding: 11px 14px;
+}
+input::placeholder { color: #a09fab; }
+input[type=date] { appearance: none; }
+input::-webkit-date-and-time-value { min-height: 1.3em; text-align: left; }
+input[type=number] { appearance: textfield; }
+input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance: none; }
+select option { background: #181820; }
