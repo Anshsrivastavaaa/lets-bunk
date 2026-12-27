@@ -207,27 +207,13 @@ function validateStep1() {
 
 function initStep2() {
 
-  $('#working-days-selector').addEventListener('click', (e) => {
-    const btn = e.target.closest('.day-btn');
-    if (btn) {
-      btn.classList.toggle('active');
-    }
+  $$('.day-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.setAttribute('aria-pressed', String(btn.classList.toggle('active')));
+    });
   });
-
-  $('#labEnabled').addEventListener('change', (e) => {
-    const config = $('#lab-config');
-    if (e.target.checked) {
-      config.classList.remove('hidden');
-    } else {
-      config.classList.add('hidden');
-    }
-  });
-
-  $('#lab-days-selector').addEventListener('click', (e) => {
-    const btn = e.target.closest('.day-btn');
-    if (btn) {
-      btn.classList.toggle('active');
-    }
+  $('#labEnabled').addEventListener('change', event => {
+    $('#lab-config').classList.toggle('hidden', !event.target.checked);
   });
 
   $('#btn-add-holiday').addEventListener('click', addHoliday);
@@ -236,7 +222,8 @@ function initStep2() {
   });
 
   $('#lab-info-btn').addEventListener('click', () => {
-    $('#lab-info-tooltip').classList.toggle('hidden');
+    const hidden = $('#lab-info-tooltip').classList.toggle('hidden');
+    $('#lab-info-btn').setAttribute('aria-expanded', String(!hidden));
   });
 
   $('#btn-load-indian-holidays').addEventListener('click', loadIndianHolidays);
