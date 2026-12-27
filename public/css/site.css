@@ -141,3 +141,21 @@ footer.wrap {
 }
 footer small { color: var(--muted); }
 footer a { display: flex; align-items: center; gap: 8px; }
+
+/* Landing */
+.landing .site-header { height: 0; }
+.hero {
+  isolation: isolate;
+  position: relative;
+  margin: var(--edge);
+  margin-top: 0;
+  top: var(--edge);
+  min-height: calc(100svh - var(--notice-height, 42px) - var(--inset));
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #102346;
+  text-align: center;
+  border-radius: clamp(18px, 1.9vw, 36px);
+}
+.landing:has(.notice[hidden]) { --notice-height: 0px; }
