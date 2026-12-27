@@ -10,3 +10,17 @@
   font-style: italic;
   font-display: swap;
 }
+:root {
+  color-scheme: dark;
+  --edge: clamp(12px, 1.2vw, 24px);
+  --inset: calc(2 * var(--edge));
+  --line: #ffffff29;
+  --muted: #b9bcc7;
+  --accent: #ffce9f;
+  --surface: #101014;
+  background: #09090b;
+  color: #faf9f6;
+  font: 16px/1.5 "DM Sans", sans-serif;
+  font-optical-sizing: none;
+  -webkit-font-smoothing: antialiased;
+}
