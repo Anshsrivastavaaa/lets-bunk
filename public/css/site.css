@@ -320,3 +320,12 @@ details p { padding: 0 22px 22px 0; }
   .explore { font-size: 0; width: 44px; }
   .explore .icon { width: 20px; height: 20px; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hero-copy, .screen.active { animation: rise .65s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+}
+.mobile-link { display: none; }
+@media (max-width: 420px) {
+  .mobile-link { display: block; }
+}
