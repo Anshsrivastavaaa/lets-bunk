@@ -24,3 +24,13 @@
   font-optical-sizing: none;
   -webkit-font-smoothing: antialiased;
 }
+*, *::before, *::after { box-sizing: border-box; }
+body, p, h1, h2, h3, ol, ul, fieldset { margin: 0; }
+[hidden], .hidden { display: none !important; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; color: inherit; min-width: 0; }
+button { background: none; border: none; padding: 0; cursor: pointer; }
+button, a, summary, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+h1, h2, h3 { line-height: 1.04; font-weight: 550; letter-spacing: -.045em; text-wrap: balance; }
+h1 em, h2 em { font: italic 400 1.14em/.9 "Instrument Serif", serif; letter-spacing: -.025em; color: var(--accent); }
