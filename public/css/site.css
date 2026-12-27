@@ -169,3 +169,22 @@ footer a { display: flex; align-items: center; gap: 8px; }
               linear-gradient(#03091c30, transparent 35%, transparent 69%, #04081191);
 }
 @keyframes drift { to { transform: scale(1.065); } }
+.sky::before {
+  content: "";
+  position: absolute;
+  top: 15%;
+  left: 66%;
+  z-index: 1;
+  width: clamp(54px, 9vw, 144px);
+  height: 1px;
+  opacity: 0;
+  background: linear-gradient(90deg, white, transparent);
+  filter: drop-shadow(0 0 3px #ffe3c1);
+  animation: streak 8s ease-in infinite paused;
+}
+.sky.moving::before { animation-play-state: running; }
+@keyframes streak {
+  0% { transform: rotate(-19deg) translateX(80%); }
+  7% { opacity: .8; }
+  15%, 100% { transform: rotate(-19deg) translateX(-220%); opacity: 0; }
+}
