@@ -79,3 +79,29 @@ h1 em, h2 em { font: italic 400 1.14em/.9 "Instrument Serif", serif; letter-spac
   .pill.glass:hover, button.glass:hover { background-color: #202535ed; }
   #site-links a:hover, footer a:hover { color: var(--accent); }
 }
+
+/* Shared navigation */
+.notice {
+  position: relative;
+  background: linear-gradient(107deg, #201917, #392820 64%, #271e20);
+  border-bottom: 1px solid #ffc49926;
+  min-height: 42px;
+  padding: 8px 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #f6e9e1;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: center;
+}
+.notice strong { font-weight: 650; border-right: 1px solid #fff6; padding-right: 14px; margin-right: 10px; }
+.notice > svg { color: var(--accent); }
+#dismiss-notice {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  position: absolute;
+  inset: 0 5px 0 auto;
+}
