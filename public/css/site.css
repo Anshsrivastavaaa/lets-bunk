@@ -232,3 +232,13 @@ footer a { display: flex; align-items: center; gap: 8px; }
 #motion { right: var(--inset); width: 44px; }
 #motion svg { width: 17px; stroke-width: 3; }
 .sky.moving ~ #motion path:last-child, .sky:not(.moving) ~ #motion path:first-child { display: none; }
+.block { padding-block: clamp(72px, 8vw, 138px); }
+.block + .block { border-top: 1px solid var(--line); }
+.eyebrow { color: var(--accent); font-size: 13px; letter-spacing: .14em; font-weight: 650; text-transform: uppercase; margin-bottom: 18px; }
+.block h2 { font-size: clamp(46px, 5.2vw, 88px); }
+.steps, .split { display: grid; gap: 5vw; }
+.steps { grid-template-columns: repeat(3,1fr); margin: 54px 0 44px; list-style: none; padding: 0; }
+.steps li { border-top: 1px solid var(--line); padding-top: 28px; }
+.steps .icon { color: var(--accent); width: 34px; height: 34px; margin-bottom: 28px; stroke-width: 1.4; }
+.steps h3 { font-size: clamp(23px, 2.1vw, 34px); margin-bottom: 16px; letter-spacing: -.03em; }
+.steps p, details p { color: var(--muted); font-size: 17px; line-height: 1.6; }
