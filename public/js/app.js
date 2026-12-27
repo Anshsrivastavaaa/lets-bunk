@@ -1,107 +1,35 @@
-
-const state = {
-  currentScreen: 'landing',
-  holidays: [],
-  lastResult: null,
-};
-
+const state = { holidays: [] };
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => document.querySelectorAll(sel);
 
-const isCalculationPage = window.location.pathname === '/calculation';
-const isResultsPage = window.location.pathname === '/results';
-
 function showScreen(screenId) {
-  $$('.screen').forEach((s) => s.classList.remove('active'));
   const target = $(`#screen-${screenId}`);
-  if (target) {
-    target.classList.add('active');
-    state.currentScreen = screenId;
-    sessionStorage.setItem('currentScreen', screenId);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  $$('.screen').forEach(screen => screen.classList.toggle('active', screen === target));
+  target.querySelector('h1').focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initNavigation();
-  if (isCalculationPage) {
+  if ($('#screen-step1')) {
     initStep1();
     initStep2();
     initToday();
     initDefaultDates();
-  }
-  initMarquee();
-
-  if (isCalculationPage) {
-    const saved = sessionStorage.getItem('currentScreen');
-    if (saved && saved !== 'results' && $(`#screen-${saved}`)) {
-      showScreen(saved);
-    }
-  }
-
-  // ── Results page: load result from sessionStorage and render ──
-  if (isResultsPage) {
-    const savedResult = sessionStorage.getItem('calculationResult');
-    if (savedResult) {
-      const result = JSON.parse(savedResult);
-      state.lastResult = result;
-      renderResults(result);
-    } else {
-      // No result data — redirect back to calculation page
-      window.location.href = '/calculation';
-    }
+    $('#btn-to-step2').addEventListener('click', () => {
+      if (validateStep1()) showScreen('step2');
+    });
+    $('#btn-back-to-step1').addEventListener('click', () => showScreen('step1'));
+    $('#btn-calculate').addEventListener('click', handleCalculate);
+    $('#error-modal').addEventListener('click', event => {
+      if (event.target === event.currentTarget) event.currentTarget.close();
+    });
+  } else if ($('#result-headline')) {
+    const saved = sessionStorage.getItem('calculationResult');
+    if (saved) renderResults(JSON.parse(saved));
+    else window.location.replace('/calculation');
+    $('#btn-new-calc').addEventListener('click', () => sessionStorage.removeItem('calculationResult'));
   }
 });
-
-function initNavigation() {
-
-  if (isCalculationPage) {
-    $('#btn-to-step2').addEventListener('click', () => {
-      if (validateStep1()) {
-        showScreen('step2');
-      }
-    });
-
-    $('#btn-back-to-step1').addEventListener('click', () => showScreen('step1'));
-
-    $('#btn-calculate').addEventListener('click', handleCalculate);
-
-    $('#error-modal-close').addEventListener('click', () => {
-      $('#error-modal').classList.add('hidden');
-    });
-    $('#error-modal-backdrop').addEventListener('click', () => {
-      $('#error-modal').classList.add('hidden');
-    });
-  }
-
-  // ── Results page navigation ──
-  if (isResultsPage) {
-    $('#btn-recalculate').addEventListener('click', () => {
-      window.location.href = '/calculation';
-    });
-
-    $('#btn-new-calc').addEventListener('click', () => {
-      sessionStorage.removeItem('calculationResult');
-      window.location.href = '/';
-    });
-
-    $('#error-modal-close').addEventListener('click', () => {
-      $('#error-modal').classList.add('hidden');
-    });
-    $('#error-modal-backdrop').addEventListener('click', () => {
-      $('#error-modal').classList.add('hidden');
-    });
-  }
-
-  $('#nav-logo').addEventListener('click', (e) => {
-    if (isCalculationPage) {
-      // Let the <a href="/"> navigate naturally
-      return;
-    }
-    e.preventDefault();
-    showScreen('landing');
-  });
-}
 
 function initStep1() {
 
@@ -121,9 +49,6 @@ function initStep1() {
       } else {
         input.value = Math.max(current - 1, parseInt(input.min) || 1);
       }
-
-      input.classList.add('pulse-success');
-      setTimeout(() => input.classList.remove('pulse-success'), 800);
     });
   });
 
@@ -461,16 +386,15 @@ async function handleCalculate() {
     }
 
     // Store result in sessionStorage and redirect to results page
-    state.lastResult = result;
     sessionStorage.setItem('calculationResult', JSON.stringify(result));
     window.location.href = '/results';
-    return; // Don't execute the finally block's button reset — we're navigating away
+
   } catch (err) {
     console.error('API Error:', err);
     showError('Failed to connect to the server. Please ensure the backend is running.');
   } finally {
 
-    btnText.textContent = 'Calculate Analysis';
+    btnText.textContent = 'Calculate';
     btnIcon.classList.remove('hidden');
     btnSpinner.classList.add('hidden');
     $('#btn-calculate').disabled = false;
@@ -488,48 +412,14 @@ function renderResults(result) {
   const offset = circumference - (bestPct / 100) * circumference;
   const circle = $('#progress-circle');
 
-  if (isBelow) {
-    if (isBelow && bestPct > 75) {
-      circle.classList.remove('text-tertiary', 'text-primary');
-      circle.classList.add('text-secondary');
-    }
-    else {
-      circle.classList.remove('text-tertiary', 'text-primary');
-      circle.classList.add('text-tertiary');
-    }
-  } else {
-    circle.classList.remove('text-tertiary', 'text-primary');
-    circle.classList.add('text-secondary');
-  }
-
-  setTimeout(() => {
-    circle.style.strokeDashoffset = offset;
-  }, 100);
-
+  const unreachable = isBelow && !result.isPossible;
+  circle.classList.toggle('text-tertiary', unreachable);
+  requestAnimationFrame(() => { circle.style.strokeDashoffset = offset; });
   $('#result-percent').textContent = `${bestPct}%`;
-  $('#result-circle-label').textContent = 'Best Case';
-
-  const badge = $('#result-badge');
-  const badgeIcon = $('#result-badge-icon');
-  const badgeText = $('#result-badge-text');
-
-  if (isBelow) {
-    if (isBelow && bestPct > 75) {
-      badge.className = 'inline-flex items-center gap-2 px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full';
-      badgeIcon.textContent = 'warning';
-      badgeText.textContent = 'Below Target, But Achievable ';
-    }
-    else {
-
-      badge.className = 'inline-flex items-center gap-2 px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full';
-      badgeIcon.textContent = 'warning';
-      badgeText.textContent = 'Below Target';
-    }
-  } else {
-    badge.className = 'inline-flex items-center gap-2 px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full';
-    badgeIcon.textContent = 'check_circle';
-    badgeText.textContent = 'On Track';
-  }
+  $('#result-circle-label').textContent = 'Best case';
+  $('#result-badge').classList.toggle('text-tertiary', unreachable);
+  $('#result-badge-text').textContent = !isBelow ? 'On track'
+    : unreachable ? 'Below target' : 'Below target, but achievable';
 
   if (isBelow) {
     const needed = result.inputMode === 'range' ? result.lecturesNeeded.safe : result.lecturesNeeded;
@@ -561,6 +451,7 @@ function renderResults(result) {
     .replace(' .', '.');
 
   const progressSection = $('#result-progress-section');
+  progressSection.classList.toggle('text-tertiary', unreachable);
   if (isBelow && result.isPossible) {
     const needed = result.inputMode === 'range' ? result.lecturesNeeded.safe : result.lecturesNeeded;
     const remaining = bd.remainingLectures;
@@ -568,7 +459,6 @@ function renderResults(result) {
     $('#result-progress-label').textContent = 'FEASIBILITY';
     $('#result-progress-value').textContent = `${Math.max(0, 100 - Math.round((needed / remaining) * 100))}% BUFFER`;
     $('#result-progress-bar').style.width = `${Math.max(5, 100 - Math.round((needed / remaining) * 100))}%`;
-    $('#result-progress-bar').className = 'h-full rounded-full transition-all duration-1000 bg-gradient-to-r from-secondary to-secondary-container';
   } else if (isBelow && !result.isPossible) {
 
     const bestPct = bd.bestPossibleAttendance || 0;
@@ -576,7 +466,6 @@ function renderResults(result) {
     $('#result-progress-label').textContent = 'BEST POSSIBLE vs TARGET';
     $('#result-progress-value').textContent = `${bestPct}% / 75%`;
     $('#result-progress-bar').style.width = `${Math.min(100, Math.round((bestPct / 75) * 100))}%`;
-    $('#result-progress-bar').className = 'h-full rounded-full transition-all duration-1000 bg-gradient-to-r from-error to-tertiary-container';
   } else if (!isBelow) {
     const bunk = result.inputMode === 'range' ? result.bunkAllowed.safe : result.bunkAllowed;
     const remaining = bd.remainingLectures;
@@ -585,7 +474,6 @@ function renderResults(result) {
     $('#result-progress-label').textContent = 'SKIP ALLOWANCE';
     $('#result-progress-value').textContent = `${usagePct}% OF REMAINING`;
     $('#result-progress-bar').style.width = `${Math.min(100, usagePct)}%`;
-    $('#result-progress-bar').className = 'h-full rounded-full transition-all duration-1000 bg-gradient-to-r from-secondary to-secondary-container';
   } else {
     progressSection.classList.add('hidden');
   }
@@ -631,75 +519,16 @@ function renderResults(result) {
   $('#bd-current').textContent = `${currentPct}%`;
 }
 
-function showError(message) {
+function showMessage(title, message) {
+  $('#error-modal-title').textContent = title;
   $('#error-modal-message').textContent = message;
-  $('#error-modal-title').textContent = 'Something went wrong';
-  $('#error-modal-icon').textContent = 'error';
-  $('#error-modal-icon-container').className = 'w-14 h-14 rounded-full bg-error-container flex items-center justify-center mx-auto mb-4 transition-colors';
-  $('#error-modal-icon').className = 'material-symbols-outlined text-on-error-container text-3xl transition-colors';
-  $('#error-modal').classList.remove('hidden');
+  $('#error-modal').showModal();
+}
+
+function showError(message) {
+  showMessage('Check your details', message);
 }
 
 function showSuccess(message) {
-  $('#error-modal-message').textContent = message;
-  $('#error-modal-title').textContent = 'Success';
-  $('#error-modal-icon').textContent = 'check_circle';
-  $('#error-modal-icon-container').className = 'w-14 h-14 rounded-full bg-secondary-container flex items-center justify-center mx-auto mb-4 transition-colors';
-  $('#error-modal-icon').className = 'material-symbols-outlined text-on-secondary-container text-3xl transition-colors';
-  $('#error-modal').classList.remove('hidden');
-}
-
-function resetForm() {
-
- 
-  $('#lecturesPerDay').value = 5;
-  $$('input[name="attendanceType"]')[0].checked = true;
-  $$('input[name="inputMode"]')[0].checked = true;
-  $('#attendanceExact').value = '';
-  updateAttendanceInput();
-
-  $$('#working-days-selector .day-btn').forEach((btn) => {
-    const day = parseInt(btn.dataset.day);
-    if (day >= 1 && day <= 5) btn.classList.add('active');
-    else btn.classList.remove('active');
-  });
-
-  initDefaultDates();
-
-  $('#labEnabled').checked = false;
-  $('#lab-config').classList.add('hidden');
-  $$('#lab-days-selector .day-btn').forEach((btn) => btn.classList.remove('active'));
-
-  state.holidays = [];
-  renderHolidays();
-
-  state.lastResult = null;
-  sessionStorage.removeItem('calculationResult');
-}
-
-window.removeHoliday = removeHoliday;
-
-function initMarquee() {
-  const copies = document.querySelectorAll('.floating-text');
-  if (copies.length < 2) return;
-  const track = copies[0].parentElement;
-
-  const speed = 80;
-  let pos = 0;
-  let lastTime = performance.now();
-
-  function animate(now) {
-    const dt = (now - lastTime) / 1000;
-    lastTime = now;
-    const trackW = track.offsetWidth;
-
-    pos = (pos + speed * dt) % trackW;
-
-    copies[0].style.transform = `translateX(${pos}px) translateY(-50%)`;
-    copies[1].style.transform = `translateX(${pos - trackW}px) translateY(-50%)`;
-
-    requestAnimationFrame(animate);
-  }
-
-  requestAnimationFrame(animate);
+  showMessage('Holidays added', message);
 }
