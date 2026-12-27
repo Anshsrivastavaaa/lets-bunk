@@ -469,3 +469,19 @@ dialog button { width: 100%; }
 .share div { display: flex; gap: 8px; flex-wrap: wrap; }
 .share a, .share button { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
 .share a:hover, .share button:hover { color: var(--accent); border-color: currentColor; }
+
+/* Reading pages */
+.guide article { width: min(88%, 820px); margin: 70px auto; color: #c7c9d1; font-size: 18px; line-height: 1.68; overflow-wrap: anywhere; }
+.guide nav[aria-label="Breadcrumb"] { margin-bottom: 42px; font-size: 15px; }
+.guide h1 { font-size: clamp(44px, 5.2vw, 74px); margin-bottom: 22px; color: white; }
+.guide article header p { font-size: 1.17em; }
+.guide article h2, .guide article h3 { color: white; margin: 1em 0 .6em; line-height: 1.2; letter-spacing: -.025em; }
+.guide article h2 { font-size: 1.65em; }
+.guide article h3 { font-size: 1.22em; }
+.guide article section { margin-block: 52px; }
+.guide article p + p, .guide article ul, .guide article ol { margin-top: 14px; }
+.guide article ul, .guide article ol { padding-left: 1.25em; }
+.guide article li + li { margin-top: .55em; }
+.guide article a:not(.pill), .math { color: var(--accent); }
+.guide article a:not(.pill):hover { text-decoration: underline; }
+.guide article strong, .bold { color: #fff; font-weight: 650; }
