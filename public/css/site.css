@@ -131,3 +131,13 @@ h1 em, h2 em { font: italic 400 1.14em/.9 "Instrument Serif", serif; letter-spac
 #site-links a { font-size: 15px; font-weight: 500; padding-block: 12px; }
 .nav-cta { padding: 14px 21px; font-size: 15px; }
 #menu-toggle { display: none; }
+footer.wrap {
+  border-top: 1px solid var(--line);
+  padding-block: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+footer small { color: var(--muted); }
+footer a { display: flex; align-items: center; gap: 8px; }
