@@ -437,3 +437,10 @@ input[type=radio], input[type=checkbox] { margin: 0; width: 17px; height: 17px; 
 #btn-load-indian-holidays { font-size: 15px; min-height: 44px; margin-top: 8px; text-align: left; }
 #holiday-list { max-height: 202px; overflow-y: auto; }
 .holiday-chip { border-bottom: 1px solid var(--line); padding-block: 3px; }
+#btn-calc-icon { display: flex; }
+#btn-calc-spinner { width: 18px; height: 18px; border: 2px solid; border-top-color: transparent; border-radius: 50%; animation: spin .85s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+dialog { width: min(420px, 90%); color: white; background: #17171e; }
+dialog::backdrop { background: #03040aac; }
+dialog p { margin-block: 18px 24px; color: #d9d9e1; }
+dialog button { width: 100%; }
