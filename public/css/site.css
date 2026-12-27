@@ -444,3 +444,11 @@ dialog { width: min(420px, 90%); color: white; background: #17171e; }
 dialog::backdrop { background: #03040aac; }
 dialog p { margin-block: 18px 24px; color: #d9d9e1; }
 dialog button { width: 100%; }
+
+/* Results */
+#result-badge { font-size: 15px; font-weight: 650; display: inline-flex; align-items: center; gap: 9px; color: #a4edc5; }
+#result-badge::before { content: ""; background: currentColor; width: 8px; height: 8px; border-radius: 50%; }
+#result-headline { margin: 14px 0; font-size: clamp(26px,2.25vw,38px); letter-spacing: -.025em; line-height: 1.2; }
+.text-secondary, #progress-circle { color: var(--accent); }
+.text-error, #result-badge.text-tertiary, .text-tertiary, #progress-circle.text-tertiary { color: #ffac9f; }
+.forecast .actions { margin-top: 30px; max-width: 410px; }
