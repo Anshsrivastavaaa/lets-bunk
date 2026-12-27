@@ -370,3 +370,15 @@ main.wrap { padding-block: clamp(56px, 6vw, 110px) 100px; min-height: 80svh; }
   backdrop-filter: blur(26px);
   padding: clamp(24px, 3vw, 44px);
 }
+.fields { display: grid; grid-template-columns: minmax(0,1fr); gap: 26px; }
+.fields label, legend { font-weight: 550; display: block; }
+fieldset, legend { padding: 0; border: none; min-width: 0; }
+.row, .stepper, .actions, .fields .check, .holiday-chip, #btn-load-indian-holidays {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.row, .holiday-chip { justify-content: space-between; flex-wrap: wrap; }
+.actions { flex-wrap: wrap; }
+.actions .pill { flex: 1 1 auto; min-height: 52px; }
+.actions .pill.glass { flex-grow: .28; }
