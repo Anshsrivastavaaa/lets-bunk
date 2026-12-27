@@ -17,3 +17,8 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
+document.querySelector('#dismiss-notice').addEventListener('click', event => {
+  event.currentTarget.closest('.notice').hidden = true;
+  sessionStorage.setItem('noticeDismissed', 'yes');
+});
+if (sessionStorage.getItem('noticeDismissed')) document.querySelector('.notice').hidden = true;
