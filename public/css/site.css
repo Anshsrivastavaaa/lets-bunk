@@ -452,3 +452,11 @@ dialog button { width: 100%; }
 .text-secondary, #progress-circle { color: var(--accent); }
 .text-error, #result-badge.text-tertiary, .text-tertiary, #progress-circle.text-tertiary { color: #ffac9f; }
 .forecast .actions { margin-top: 30px; max-width: 410px; }
+.overview { display: flex; align-items: center; gap: 28px; }
+.gauge { position: relative; display: grid; align-content: center; justify-items: center; width: 38%; flex: none; aspect-ratio: 1; }
+.gauge svg { position: absolute; inset: 0; width: 100%; transform: rotate(-90deg); }
+#progress-circle { transition: stroke-dashoffset 1s; }
+#result-percent { font-size: clamp(24px, 2vw, 34px); font-weight: 550; letter-spacing: -.04em; }
+#result-secondary-label { font-size: 18px; letter-spacing: -.02em; }
+#result-secondary-value { font-size: 36px; font-weight: 550; }
+.forecast .panel p, .gauge small, .breakdown dt { color: #caccd6; font-size: 15px; }
