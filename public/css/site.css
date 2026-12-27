@@ -525,3 +525,12 @@ dialog button { width: 100%; }
   .examples { grid-template-columns: minmax(0,1fr); }
   .example, .formula, .guide-banner, .guide-bottom { padding: 20px; }
 }
+@media (max-width: 370px) {
+  .actions .pill { width: 100%; }
+  .day-btn { font-size: 13px; }
+  .holiday-entry, .options { grid-template-columns: minmax(0,1fr); }
+  .options label { justify-content: start; padding-left: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
