@@ -281,3 +281,22 @@ details p { padding: 0 22px 22px 0; }
   .wrap { width: 88%; }
   .hero h1 { font-size: clamp(65px, 10.4vw, 88px); }
 }
+@media (max-width: 590px) {
+  :root { --edge: 8px; --notice-height: 49px; }
+  .notice { font-size: 12px; text-wrap: balance; padding-left: 14px; gap: 6px; }
+  .site-header nav { gap: 7px; padding-top: 21px; margin-inline: 20px; }
+  .nav-group { border: none; box-shadow: none; background: none; padding: 0; }
+  .nav-cta { font-size: 13px; padding: 12px 15px; }
+  #menu-toggle { width: 42px; height: 42px; }
+  .hero-copy { padding: 140px 18px 104px; }
+  .hero h1 { font-size: 16.5vw; }
+  .hero-copy p { font-size: 16px; max-width: 320px; margin: 26px auto 22px; }
+  #btn-start { font-size: 16px; min-height: 52px; padding: 14px 20px; gap: 16px; }
+  .explore { font-size: 12px; }
+  .block { padding-block: 56px; }
+  footer.wrap { flex-wrap: wrap; font-size: 14px; }
+  footer small { order: 1; width: 100%; }
+}
+@media (max-width: 420px) {
+  .nav-cta { display: none; }
+}
