@@ -460,3 +460,8 @@ dialog button { width: 100%; }
 #result-secondary-label { font-size: 18px; letter-spacing: -.02em; }
 #result-secondary-value { font-size: 36px; font-weight: 550; }
 .forecast .panel p, .gauge small, .breakdown dt { color: #caccd6; font-size: 15px; }
+#result-progress-section { margin: 28px 0; font-size: 12px; letter-spacing: .06em; font-weight: 600; }
+#result-progress-section .progress { margin-top: 12px; }
+#result-progress-section.text-tertiary .progress span { background: currentColor; }
+.breakdown { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-block: 22px; border-block: 1px solid var(--line); }
+.breakdown dd { margin: 0; font-size: 24px; font-weight: 600; }
