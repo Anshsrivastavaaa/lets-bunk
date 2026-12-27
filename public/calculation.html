@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="light" lang="en">
+<html lang="en">
 <head>
 
   <meta name="google-adsense-account" content="ca-pub-3167035136976796">
@@ -10,367 +10,170 @@
      crossorigin="anonymous"></script>
   <title>Calculate Your Attendance — Free College Attendance Calculator | Bunk Karo</title>
   <meta name="description" content="Enter your lectures per day, attendance percentage, and semester dates to calculate exactly how many classes you can miss or need to attend. Free tool — no signup required." />
-  <meta name="theme-color" content="#004b71" />
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <link rel="shortcut icon" type="image/png" href="/favicon.png" />
+  <meta name="theme-color" content="#080710" />
   <link rel="canonical" href="https://letsbunk.me/calculation" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "secondary-fixed": "#b1f0ce",
-            "on-tertiary-container": "#ffcec4",
-            "on-error-container": "#93000a",
-            "tertiary-fixed-dim": "#ffb4a5",
-            "on-surface-variant": "#40484f",
-            "primary-fixed-dim": "#8ecdff",
-            "on-error": "#ffffff",
-            "background": "#f8f9fe",
-            "surface-variant": "#e0e2e7",
-            "secondary": "#2c694e",
-            "inverse-surface": "#2d3134",
-            "surface": "#f8f9fe",
-            "surface-container-lowest": "#ffffff",
-            "on-tertiary": "#ffffff",
-            "secondary-fixed-dim": "#95d4b3",
-            "on-secondary-fixed-variant": "#0e5138",
-            "on-primary": "#ffffff",
-            "on-secondary-container": "#316e52",
-            "primary-container": "#006494",
-            "on-primary-container": "#b6ddff",
-            "inverse-primary": "#8ecdff",
-            "outline-variant": "#c0c7d0",
-            "tertiary-fixed": "#ffdad3",
-            "on-background": "#191c1f",
-            "on-surface": "#191c1f",
-            "on-secondary-fixed": "#002114",
-            "error-container": "#ffdad6",
-            "surface-container": "#eceef2",
-            "on-tertiary-fixed-variant": "#8e1300",
-            "on-tertiary-fixed": "#3e0400",
-            "tertiary-container": "#b5270e",
-            "secondary-container": "#aeeecb",
-            "on-secondary": "#ffffff",
-            "primary": "#004b71",
-            "surface-container-high": "#e6e8ed",
-            "on-primary-fixed": "#001e30",
-            "surface-dim": "#d8dade",
-            "surface-container-low": "#f2f4f8",
-            "surface-tint": "#006494",
-            "surface-bright": "#f8f9fe",
-            "on-primary-fixed-variant": "#004b71",
-            "tertiary": "#8f1300",
-            "surface-container-highest": "#e0e2e7",
-            "error": "#ba1a1a",
-            "primary-fixed": "#cbe6ff",
-            "outline": "#707880",
-            "inverse-on-surface": "#eff1f5"
-          },
-          borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "1.5rem", full: "9999px" },
-          fontFamily: { headline: ["Manrope"], body: ["Inter"], label: ["Inter"] }
-        }
-      }
-    }
-  </script>
-  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="icon" href="/assets/plane.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <script defer src="/js/site.js"></script>
+  <link rel="stylesheet" href="/css/site.css" />
 </head>
-<body class="bg-surface font-body text-on-surface-variant min-h-screen flex flex-col">
-  <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-outline-variant/10">
-    <div class="relative overflow-hidden h-6">
-      <div class="floating-text">⚠ Disclaimer: Results are approximate and may not reflect exact institutional records ⚠</div>
-      <div class="floating-text">⚠ Disclaimer: Results are approximate and may not reflect exact institutional records ⚠</div>
-    </div>
-    <nav class="flex justify-center items-center w-full px-6 py-3 max-w-7xl mx-auto">
-      <a href="/" id="nav-logo" class="text-2xl font-extrabold tracking-tighter text-sky-900 font-headline hover:opacity-80 transition-opacity">
-        Let's Bunk
-      </a>
+<body class="planner">
+  <aside class="notice">
+    <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg>
+    <span><strong>Disclaimer</strong> Results are estimates and may differ from official college records.</span>
+    <button id="dismiss-notice" aria-label="Dismiss disclaimer"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button>
+  </aside>
+  <header class="site-header">
+    <nav aria-label="Main">
+      <div class="nav-group glass">
+        <a class="brand" href="/"><img src="/assets/plane.svg" width="35" height="32" alt="">Bunk Karo</a>
+        <div id="site-links">
+          <a href="/guide/75-percent-attendance-rule" class="mobile-link">75% rule</a>
+          <a href="/#how">How it works</a>
+          <a href="/#guides">Guides</a>
+          <a href="/#faq">FAQs</a>
+        </div>
+      </div>
+      <a class="pill nav-cta" href="/guide/75-percent-attendance-rule"><span>75% rule</span> <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#launch"/></svg></a>
+      <button id="menu-toggle" class="glass" aria-expanded="false" aria-controls="site-links" aria-label="Navigation menu">
+        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#close"/></svg>
+      </button>
     </nav>
   </header>
-  <main class="flex-grow pt-[72px]">
-    <section id="screen-step1" class="screen active">
-      <div class="max-w-3xl mx-auto px-6 py-8">
-        <div class="mb-12 animate-fadeIn">
-          <div class="flex items-end justify-between mb-4">
-            <div>
-              <span class="font-label text-xs uppercase tracking-widest text-on-surface-variant font-medium mb-1 block">Step 1 of 3</span>
-              <h1 class="font-headline text-3xl font-bold text-on-surface tracking-tight">Calculate Your College Attendance</h1>
-            </div>
-            <div class="text-right">
-              <span class="font-headline text-2xl font-extrabold text-primary">33%</span>
-            </div>
-          </div>
-          <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
-            <div class="h-full progress-bar-gradient w-1/3 rounded-full transition-all duration-500"></div>
+  <main class="wrap">
+    <section class="screen active" id="screen-step1">
+      <div class="intro">
+        <p class="eyebrow">Step 1 of 3</p>
+        <h1 tabindex="-1">Your <em>attendance</em></h1>
+        <p>Start with your daily classes and current attendance. We’ll use 75% as your target.</p>
+        <div class="progress" aria-hidden="true"><span style="width: 33.33%"></span></div>
+      </div>
+      <div class="panel fields">
+        <div class="row">
+          <label for="lecturesPerDay">Lectures per day</label>
+          <div class="stepper">
+            <button class="stepper-btn" data-target="lecturesPerDay" data-action="decrement" aria-label="One fewer lecture">−</button>
+            <input id="lecturesPerDay" type="number" inputmode="numeric" min="1" max="12" value="6">
+            <button class="stepper-btn" data-target="lecturesPerDay" data-action="increment" aria-label="One more lecture">+</button>
           </div>
         </div>
-        <div class="space-y-8 animate-slideUp">
-          <div class="bg rounded-xl p-1 ">
-            <div class="flex items-start gap-4 mb-6">
-                              <!-- <span class="material-symbols-outlined">school</span> -->
-            </div>
-            <div class="relative group">
-              <!-- <select id="collegeType" class="w-full appearance-none bg-surface-container-low border-none rounded-lg py-4 px-5 text-on-surface focus:ring-2 focus:ring-primary/20 focus:bg-primary-fixed transition-all cursor-pointer">
-                <option value="No need"></option>
-                <option value="other">Other College</option>
-              </select> -->
-              <!-- <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">
-                <span class="material-symbols-outlined">expand_more</span>
-              </div> -->
-            </div>
+        <fieldset>
+          <legend>Current attendance</legend>
+          <div class="options">
+            <label><input checked name="attendanceType" type="radio" value="above">75% or above</label>
+            <label><input name="attendanceType" type="radio" value="below">Below 75%</label>
           </div>
-          <div class="bg-surface-container-lowest rounded-xl p-8 card-shadow">
-            <div class="flex items-start gap-4 mb-6">
-              <div class="bg-primary-fixed w-12 h-12 rounded-lg flex items-center justify-center text-primary">
-                <span class="material-symbols-outlined">menu_book</span>
-              </div>
-              <div>
-                <h2 class="font-headline text-xl font-bold">Lectures Per Day</h2>
-                <p class="text-on-surface-variant text-sm">How many lectures are scheduled per working day?</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-4">
-              <button class="stepper-btn" data-target="lecturesPerDay" data-action="decrement">
-                <span class="material-symbols-outlined">remove</span>
-              </button>
-              <input id="lecturesPerDay" type="number" value="6" min="1" max="12" class="w-24 text-center text-4xl font-headline font-extrabold bg-transparent border-b-4 border-primary focus:ring-0 focus:border-secondary transition-all py-2 text-primary" />
-              <button class="stepper-btn" data-target="lecturesPerDay" data-action="increment">
-                <span class="material-symbols-outlined">add</span>
-              </button>
-            </div>
+        </fieldset>
+        <fieldset>
+          <legend>Input method</legend>
+          <div class="options">
+            <label><input checked name="inputMode" type="radio" value="exact">Exact %</label>
+            <label><input name="inputMode" type="radio" value="range">Range</label>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col card-shadow">
-              <h3 class="font-headline text-lg font-bold mb-2">Current Status</h3>
-              <p class="text-on-surface-variant text-sm mb-6">Is your attendance above or below 75%?</p>
-              <div class="mt-auto flex flex-col gap-3">
-                <label class="radio-card has-[:checked]:border-secondary has-[:checked]:bg-secondary-container/10">
-                  <input checked name="attendanceType" type="radio" value="above" class="hidden" />
-                  <span class="material-symbols-outlined mr-3 text-secondary">trending_up</span>
-                  <span class="font-medium">Above 75%</span>
-                </label>
-                <label class="radio-card has-[:checked]:border-error has-[:checked]:bg-error-container/10">
-                  <input name="attendanceType" type="radio" value="below" class="hidden" />
-                  <span class="material-symbols-outlined mr-3 text-error">trending_down</span>
-                  <span class="font-medium">Below 75%</span>
-                </label>
-              </div>
-            </div>
-            <div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col card-shadow">
-              <h3 class="font-headline text-lg font-bold mb-2">Input Method</h3>
-              <p class="text-on-surface-variant text-sm mb-6">How would you like to provide your data?</p>
-              <div class="mt-auto flex flex-col gap-3">
-                <label class="radio-card has-[:checked]:border-primary has-[:checked]:bg-primary-fixed">
-                  <input checked name="inputMode" type="radio" value="exact" class="hidden" />
-                  <span class="material-symbols-outlined mr-3 text-primary">pin</span>
-                  <span class="font-medium">Exact percentage</span>
-                </label>
-                <label class="radio-card has-[:checked]:border-primary has-[:checked]:bg-primary-fixed">
-                  <input name="inputMode" type="radio" value="range" class="hidden" />
-                  <span class="material-symbols-outlined mr-3 text-primary">unfold_more</span>
-                  <span class="font-medium">Approximate range</span>
-                </label>
-              </div>
-            </div>
+        </fieldset>
+        <div id="exact-input-container">
+          <label for="attendanceExact">Attendance percentage</label>
+          <div class="percentage">
+            <input id="attendanceExact" type="number" step="any" inputmode="decimal" min="0" max="100" placeholder="e.g. 82.5">
+            <span>%</span>
           </div>
-          <div class="bg-surface-container-low rounded-xl p-8 border border-outline-variant/10 min-h-[200px] flex items-center justify-center card-shadow">
-            <div class="max-w-md w-full text-center">
-              <div id="exact-input-container">
-                <label class="block font-headline text-lg font-bold mb-4">Enter your attendance %</label>
-                <div class="flex items-center justify-center">
-                  <input id="attendanceExact" type="number" min="0" max="100" placeholder="00" value="" class="w-32 text-center text-5xl font-headline font-extrabold bg-transparent border-b-4 border-primary focus:ring-0 focus:border-secondary transition-all py-2 text-primary" />
-                  <span class="text-3xl font-headline font-bold text-on-surface-variant ml-2">%</span>
-                </div>
-              </div>
-              <div id="range-input-container" class="hidden">
-                <label class="block font-headline text-lg font-bold mb-4">Select your attendance range</label>
-                <div class="relative group">
-                  <select id="attendanceRange" class="w-full appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg py-4 px-5 text-on-surface focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all cursor-pointer font-medium">
-                  </select>
-                  <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">
-                    <span class="material-symbols-outlined">expand_more</span>
-                  </div>
-                </div>
-              </div>
-              <p class="text-on-surface-variant text-sm mt-6 italic">This will be used as the baseline for your goal calculation.</p>
-            </div>
-          </div>
-          <div class="flex justify-between pt-4">
-            <a href="/" class="px-8 py-4 bg-surface-container-high text-on-surface-variant rounded-lg font-bold flex items-center gap-2 hover:bg-surface-container-highest transition-all no-underline">
-              <span class="material-symbols-outlined">arrow_back</span> Back
-            </a>
-            <button id="btn-to-step2" class="group px-10 py-4 primary-gradient text-on-primary font-headline font-bold rounded-lg card-shadow hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-2">
-              <span>Proceed to Step 2</span>
-              <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
-            </button>
-          </div>
+        </div>
+        <div id="range-input-container" class="hidden">
+          <label for="attendanceRange">Attendance range</label>
+          <select id="attendanceRange"></select>
+        </div>
+        <div class="actions">
+          <a class="pill glass" href="/">Back</a>
+          <button class="pill" id="btn-to-step2">Next step <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></button>
         </div>
       </div>
     </section>
-    <section id="screen-step2" class="screen hidden">
-      <div class="max-w-5xl mx-auto px-6 py-8">
-        <div class="mb-12 animate-fadeIn">
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold text-primary tracking-widest uppercase font-label">Step 2 of 3: Schedule &amp; Dates</span>
-            <span class="text-2xl font-extrabold text-on-surface font-headline">66%</span>
+
+    <section class="screen" id="screen-step2">
+      <div class="intro">
+        <p class="eyebrow">Step 2 of 3</p>
+        <h1 tabindex="-1">Your <em>schedule</em></h1>
+        <p>Select your class days and semester dates. Add lab sessions and holidays if they apply.</p>
+        <div class="progress" aria-hidden="true"><span style="width: 66.67%"></span></div>
+      </div>
+      <div class="panel fields">
+        <fieldset>
+          <legend>Class days</legend>
+          <div id="working-days-selector" class="week">
+            <button class="day-btn" data-day="0" aria-label="Sunday" aria-pressed="false">Su</button>
+            <button class="day-btn active" data-day="1" aria-label="Monday" aria-pressed="true">Mo</button>
+            <button class="day-btn active" data-day="2" aria-label="Tuesday" aria-pressed="true">Tu</button>
+            <button class="day-btn active" data-day="3" aria-label="Wednesday" aria-pressed="true">We</button>
+            <button class="day-btn active" data-day="4" aria-label="Thursday" aria-pressed="true">Th</button>
+            <button class="day-btn active" data-day="5" aria-label="Friday" aria-pressed="true">Fr</button>
+            <button class="day-btn" data-day="6" aria-label="Saturday" aria-pressed="false">Sa</button>
           </div>
-          <div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
-            <div class="h-full progress-bar-gradient rounded-full transition-all duration-500" style="width: 66%"></div>
-          </div>
+        </fieldset>
+        <div class="pair">
+          <label>Semester start<input id="semesterStart" type="date"></label>
+          <label>Semester end<input id="semesterEnd" type="date"></label>
         </div>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-slideUp">
-          <div class="lg:col-span-7 space-y-8">
-            <div class="bg-surface-container-lowest rounded-xl p-8 card-shadow">
-              <h2 class="text-xl font-bold font-headline text-on-surface mb-2">Working Days</h2>
-              <p class="text-on-surface-variant text-sm mb-6">Select which days you attend college.</p>
-              <div class="flex flex-wrap gap-3" id="working-days-selector">
-                <button class="day-btn" data-day="0">Su</button>
-                <button class="day-btn active" data-day="1">Mo</button>
-                <button class="day-btn active" data-day="2">Tu</button>
-                <button class="day-btn active" data-day="3">We</button>
-                <button class="day-btn active" data-day="4">Th</button>
-                <button class="day-btn active" data-day="5">Fr</button>
-                <button class="day-btn" data-day="6">Sa</button>
-              </div>
-            </div>
-            <div class="bg-surface-container-lowest rounded-xl p-8 card-shadow">
-              <h2 class="text-xl font-bold font-headline text-on-surface mb-6">Academic Timeline</h2>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="space-y-2">
-                  <label class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider">Semester Start</label>
-                  <input id="semesterStart" type="date" value="" class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:bg-primary-fixed transition-all outline-none text-on-surface" />
-                </div>
-                <div class="space-y-2">
-                  <label class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider">Semester End</label>
-                  <input id="semesterEnd" type="date" value="" class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:bg-primary-fixed transition-all outline-none text-on-surface" />
-                </div>
-                <div class="md:col-span-2 space-y-2">
-                  <label class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider">Current Date (Today default)</label>
-                  <input id="currentDate" type="date" value="" class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:bg-primary-fixed transition-all outline-none text-on-surface font-headline font-bold" />
-                </div>
-              </div>
-            </div>
-            <div class="bg-surface-container-lowest rounded-xl p-8 card-shadow">
-              <div class="flex justify-between items-center mb-6">
-                <div class="flex items-center gap-2">
-                  <h2 class="text-xl font-bold font-headline text-on-surface">Lab Sessions</h2>
-                  <button id="lab-info-btn" type="button" class="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary/20 transition-colors" title="How labs are calculated">
-                    <span class="material-symbols-outlined" style="font-size: 16px;">info</span>
-                  </button>
-                </div>
-              </div>
-              <div id="lab-info-tooltip" class="hidden mb-4 p-4 bg-sky-50 border border-sky-200 rounded-lg text-sm text-sky-900 leading-relaxed">
-                <strong>How lab conversion works:</strong><br />
-                Labs are <em>added</em> to your daily lecture count using the values you set below.<br />
-                <strong>Slots Consumed</strong> = time slots the lab occupies in your schedule (not used in lecture count).<br />
-                <strong>Lecture Equivalent</strong> = number of lectures the lab counts as in attendance.<br />
-                <em>Example:</em> If you have 6 lectures/day and 1 lab (equivalent = 2), your total is <strong>6 + 2 = 8 lectures</strong> on lab days.
-              </div>
-              <div class="flex items-center gap-4 mb-6">
-                <label class="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" id="labEnabled" class="sr-only peer" />
-                  <div class="w-14 h-7 bg-surface-container-highest peer-focus:ring-2 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary transition-colors"></div>
-                  <span class="ms-3 text-sm font-bold text-on-surface">Enable Lab Sessions</span>
-                </label>
-              </div>
-              <div id="lab-config" class="hidden space-y-6">
-                <div>
-                  <label class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider mb-4 block">Lab Days</label>
-                  <div class="flex flex-wrap gap-3" id="lab-days-selector">
-                    <button class="day-btn" data-day="0">Su</button>
-                    <button class="day-btn" data-day="1">Mo</button>
-                    <button class="day-btn" data-day="2">Tu</button>
-                    <button class="day-btn" data-day="3">We</button>
-                    <button class="day-btn" data-day="4">Th</button>
-                    <button class="day-btn" data-day="5">Fr</button>
-                    <button class="day-btn" data-day="6">Sa</button>
-                  </div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div class="p-5 bg-surface-container-high rounded-xl">
-                    <p class="font-bold text-on-surface text-sm mb-1">Slots Consumed</p>
-                    <p class="text-xs text-on-surface-variant mb-3">Time slots a lab replaces</p>
-                    <input id="labSlotsConsumed" type="number" value="2" min="1" max="8" class="w-full bg-surface-container-lowest border-none rounded-lg px-4 py-3 text-center text-xl font-bold text-primary focus:ring-2 focus:ring-primary/20 outline-none" />
-                  </div>
-                  <div class="p-5 bg-surface-container-high rounded-xl">
-                    <p class="font-bold text-on-surface text-sm mb-1">Lab Equivalent</p>
-                    <p class="text-xs text-on-surface-variant mb-3">Attendance weight of the lab</p>
-                    <input id="labEquivalent" type="number" value="2" min="1" max="8" class="w-full bg-surface-container-lowest border-none rounded-lg px-4 py-3 text-center text-xl font-bold text-primary focus:ring-2 focus:ring-primary/20 outline-none" />
-                  </div>
-                </div>
-              </div>
+        <label>Current date<input id="currentDate" type="date"></label>
+        <section class="ruled">
+          <div class="row">
+            <label class="check"><input type="checkbox" id="labEnabled"> Include lab sessions</label>
+            <button id="lab-info-btn" aria-label="How labs are calculated" aria-expanded="false" aria-controls="lab-info-tooltip"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg></button>
+          </div>
+          <p id="lab-info-tooltip" class="hidden">Slots are timetable periods. The lecture equivalent is the number of attendance credits added on lab days. For example, 6 lectures plus a lab worth 2 gives you 8 credits.</p>
+          <div id="lab-config" class="hidden">
+            <fieldset>
+              <legend>Lab days</legend>
+              <div id="lab-days-selector" class="week">
+            <button class="day-btn" data-day="0" aria-label="Sunday" aria-pressed="false">Su</button>
+            <button class="day-btn" data-day="1" aria-label="Monday" aria-pressed="false">Mo</button>
+            <button class="day-btn" data-day="2" aria-label="Tuesday" aria-pressed="false">Tu</button>
+            <button class="day-btn" data-day="3" aria-label="Wednesday" aria-pressed="false">We</button>
+            <button class="day-btn" data-day="4" aria-label="Thursday" aria-pressed="false">Th</button>
+            <button class="day-btn" data-day="5" aria-label="Friday" aria-pressed="false">Fr</button>
+            <button class="day-btn" data-day="6" aria-label="Saturday" aria-pressed="false">Sa</button>
+          </div>
+            </fieldset>
+            <div class="pair">
+              <label>Slots consumed<input id="labSlotsConsumed" type="number" value="2" min="1" max="8"></label>
+              <label>Lecture equivalent<input id="labEquivalent" type="number" value="2" min="1" max="8"></label>
             </div>
           </div>
-          <div class="lg:col-span-5 space-y-8">
-            <div class="bg-surface-container-lowest rounded-xl p-8 sticky top-24 card-shadow">
-              <div class="flex items-center justify-between mb-4">
-                <h2 class="text-xl font-bold font-headline text-on-surface">Holidays</h2>
-                <span id="holiday-count" class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant text-xs font-bold rounded-full">0 Marked</span>
-              </div>
-              <p class="text-on-surface-variant text-sm mb-4 leading-relaxed">
-                Add dates for campus holidays, breaks, or cultural events. These will be excluded from the calculation.
-              </p>
-              <div class="flex gap-2 mb-4">
-                <input id="holiday-input" type="date" class="flex-1 bg-surface-container-low border-none rounded-lg px-4 py-2.5 text-on-surface focus:ring-2 focus:ring-primary/20 outline-none text-sm" />
-                <button id="btn-add-holiday" class="px-4 py-2.5 bg-primary text-on-primary rounded-lg font-bold text-sm flex items-center gap-1 hover:opacity-90 transition-all">
-                  <span class="material-symbols-outlined text-sm">add</span> Add
-                </button>
-              </div>
-              <div id="holiday-list" class="space-y-2 max-h-[300px] overflow-y-auto pr-1">
-                <div class="text-center text-on-surface-variant text-sm py-8 italic">No holidays added yet</div>
-              </div>
-              <button id="btn-load-indian-holidays" type="button" class="w-full mt-4 px-4 py-3 bg-orange-50 border border-orange-200 text-orange-800 rounded-lg font-bold text-sm flex items-center justify-center gap-2 hover:bg-orange-100 transition-all">
-                <span class="material-symbols-outlined text-sm">flag</span>
-                Load Indian Public Holidays 2026 🇮🇳
-              </button>
-              <div class="mt-4 flex items-center gap-4 text-xs font-bold text-on-surface-variant uppercase">
-                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-tertiary-fixed"></span> Holiday</div>
-              </div>
-            </div>
+        </section>
+        <section class="ruled">
+          <div class="row">
+            <label for="holiday-input">Holidays</label>
+            <small id="holiday-count" aria-live="polite">0 marked</small>
           </div>
-        </div>
-        <div class="mt-12 flex items-center justify-between bg-surface-container-lowest p-6 rounded-2xl card-shadow">
-          <button id="btn-back-to-step1" class="px-8 py-4 bg-secondary-fixed-dim text-on-secondary-fixed-variant rounded-lg font-bold flex items-center gap-2 hover:opacity-90 transition-all">
-            <span class="material-symbols-outlined">arrow_back</span> Previous
-          </button>
-          <button id="btn-calculate" class="px-12 py-4 primary-gradient text-on-primary rounded-lg font-bold text-lg flex items-center gap-3 card-shadow hover:scale-[1.02] active:scale-95 transition-all">
-            <span id="btn-calc-text">Calculate Analysis</span>
-            <span id="btn-calc-icon" class="material-symbols-outlined">analytics</span>
-            <span id="btn-calc-spinner" class="hidden animate-spin">
-              <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
-            </span>
+          <div class="holiday-entry">
+            <input id="holiday-input" type="date">
+            <button class="pill glass" id="btn-add-holiday">+ Add</button>
+          </div>
+          <div id="holiday-list"></div>
+          <button id="btn-load-indian-holidays"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#calendar"/></svg> Load Indian public holidays (2026)</button>
+        </section>
+        <div class="actions">
+          <button class="pill glass" id="btn-back-to-step1">Back</button>
+          <button class="pill" id="btn-calculate">
+            <span id="btn-calc-text">Calculate</span>
+            <span id="btn-calc-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></span>
+            <span id="btn-calc-spinner" class="hidden"></span>
           </button>
         </div>
       </div>
     </section>
-    <div id="error-modal" class="fixed inset-0 z-[100] flex items-center justify-center hidden">
-      <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" id="error-modal-backdrop"></div>
-      <div class="relative bg-surface-container-lowest rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl animate-fadeIn">
-        <div id="error-modal-icon-container" class="w-14 h-14 rounded-full bg-error-container flex items-center justify-center mx-auto mb-4 transition-colors">
-          <span id="error-modal-icon" class="material-symbols-outlined text-on-error-container text-3xl transition-colors" style="font-variation-settings: 'FILL' 1;">error</span>
-        </div>
-        <h3 id="error-modal-title" class="text-xl font-bold font-headline text-center text-on-surface mb-2">Something went wrong</h3>
-        <p id="error-modal-message" class="text-on-surface-variant text-center mb-6">An unexpected error occurred.</p>
-        <button id="error-modal-close" class="w-full py-3 bg-primary text-on-primary rounded-lg font-bold hover:opacity-90 transition-all">Got It</button>
-      </div>
-    </div>
+
+    <dialog id="error-modal" aria-labelledby="error-modal-title" aria-describedby="error-modal-message">
+      <h2 id="error-modal-title"></h2>
+      <p id="error-modal-message"></p>
+      <form method="dialog"><button class="pill" id="error-modal-close">Got it</button></form>
+    </dialog>
   </main>
-  <footer class="bg-slate-50 py-12 px-6 mt-auto">
-    <div class="grid grid-cols-1 gap-8 max-w-7xl mx-auto">
-      <div class="space-y-4 text-center">
-        <div class="text-lg font-bold text-sky-900 font-headline">Let's Bunk</div>
-        <p class="text-slate-500 font-body text-sm uppercase tracking-widest font-medium">© 2026 Let's Bunk . MADE WITH ❤️.</p>
-      </div>
-    </div>
+  <footer class="wrap">
+    <a class="brand" href="/"><img src="/assets/plane.svg" width="35" height="32" alt="">Bunk Karo</a>
+    <small>© 2026 Bunk Karo</small>
+    <a href="/guide/75-percent-attendance-rule">The 75% rule <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#launch"/></svg></a>
   </footer>
   <script src="/js/app.js"></script>
 </body>
