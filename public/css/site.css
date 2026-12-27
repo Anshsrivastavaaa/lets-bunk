@@ -342,3 +342,21 @@ details p { padding: 0 22px 22px 0; }
     url("/assets/sky.webp") center / cover;
 }
 .planner, .results, .guide { isolation: isolate; }
+main.wrap { padding-block: clamp(56px, 6vw, 110px) 100px; min-height: 80svh; }
+.screen { display: none; }
+.screen.active, .forecast {
+  display: grid;
+  grid-template-columns: 1fr minmax(440px, 48%);
+  gap: clamp(44px, 6vw, 110px);
+  align-items: start;
+}
+.screen > *, .forecast > *, .pair > *, .options > * { min-width: 0; }
+.intro { max-width: 580px; }
+.intro h1 {
+  font-size: clamp(64px, 6.7vw, 106px);
+  line-height: 1;
+  margin-bottom: 30px;
+  outline: none;
+}
+.intro h1 em { display: block; font-size: 1.1em; }
+.intro p:not(.eyebrow, #result-badge) { font-size: clamp(17px,1.4vw,22px); color: #d9d9e1; max-width: 430px; }
