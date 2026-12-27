@@ -242,3 +242,11 @@ footer a { display: flex; align-items: center; gap: 8px; }
 .steps .icon { color: var(--accent); width: 34px; height: 34px; margin-bottom: 28px; stroke-width: 1.4; }
 .steps h3 { font-size: clamp(23px, 2.1vw, 34px); margin-bottom: 16px; letter-spacing: -.03em; }
 .steps p, details p { color: var(--muted); font-size: 17px; line-height: 1.6; }
+.split { grid-template-columns: 1fr 1.25fr; }
+.guide-links a, summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 22px; font-size: clamp(18px, 1.6vw, 24px); letter-spacing: -.03em; cursor: pointer; }
+.guide-links a, details { border-bottom: 1px solid var(--line); }
+.guide-links a:hover, summary:hover { color: var(--accent); }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 26px; line-height: 1; }
+details[open] summary::after { content: "−"; }
+details p { padding: 0 22px 22px 0; }
